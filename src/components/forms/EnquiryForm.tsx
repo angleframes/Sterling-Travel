@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { mailHref, site, whatsappHref } from "@/config/site";
+import { enquiryEndpoint, postForm } from "@/lib/forms";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 type Values = { name: string; email: string; phone: string; subject: string; travelDate: string; travellers: string; message: string; website: string };
@@ -26,7 +27,6 @@ export function EnquiryForm({
   const [v, setV] = useState<Values>({ ...initial, subject: about ?? "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState("");
 
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setV((p) => ({ ...p, [k]: e.target.value }));
@@ -44,29 +44,15 @@ export function EnquiryForm({
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        setStatus("success");
-        return;
-      }
-      if (res.status === 503 && data.code === "not_configured") {
-        setStatus("not_configured");
-        return;
-      }
-      if (res.status === 422 && data.errors) {
-        setErrors(data.errors);
-        setStatus("idle");
-        return;
-      }
-      setErrorMsg(data.message ?? "Something went wrong and your enquiry was not sent.");
-      setStatus("error");
-    } catch {
-      setErrorMsg("We couldn't reach the server, so your enquiry was not sent.");
-      setStatus("error");
+    // Spam trap was filled in: a bot, so drop it quietly.
+    if (v.website) {
+      setStatus("success");
+      return;
     }
+    setStatus("sending");
+    const { website: _trap, ...fields } = v;
+    const result = await postForm(enquiryEndpoint, { ...fields, _subject: `Website enquiry: ${v.subject || v.name}` });
+    setStatus(result === "sent" ? "success" : result === "not_configured" ? "not_configured" : "error");
   };
 
   if (status === "success") {
@@ -113,7 +99,7 @@ export function EnquiryForm({
       )}
       {status === "error" && (
         <div role="alert" className="mt-5 rounded-xl border border-red bg-red-tint p-4 text-sm text-ink-soft">
-          <p className="flex items-start gap-2 font-semibold"><AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-dark" aria-hidden />{errorMsg}</p>
+          <p className="flex items-start gap-2 font-semibold"><AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-dark" aria-hidden />We couldn't deliver your enquiry, so it was not sent.</p>
           <p className="mt-1">Please try again, or contact us directly:</p>
           <ContactFallback message={summary} />
         </div>

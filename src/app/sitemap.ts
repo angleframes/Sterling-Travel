@@ -5,6 +5,8 @@ import { activities, articles, cruises, umrahOptions } from "@/content/experienc
 import { packages } from "@/content/packages";
 import { uaeVisas, visas } from "@/content/visas";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "", "/about", "/contact", "/enquiry", "/tours", "/special-tours", "/destinations", "/global-visas", "/uae-visas", "/activities", "/cruises", "/umrah", "/blog", "/terms", "/privacy", "/legal",
@@ -17,5 +19,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...umrahOptions.map((o) => `/umrah/${o.slug}`),
     ...articles.map((a) => `/blog/${a.slug}`),
   ];
-  return paths.map((p) => ({ url: `${site.url}${p}` }));
+  return paths.map((p) => ({ url: `${site.url}${p}/` }));
 }

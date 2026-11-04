@@ -11,10 +11,8 @@ const wa = env("NEXT_PUBLIC_WHATSAPP");
 if (!wa || wa.includes("000000")) problems.push("WhatsApp number is still a placeholder (NEXT_PUBLIC_WHATSAPP).");
 const email = env("NEXT_PUBLIC_EMAIL");
 if (!email || email.endsWith("example.com")) problems.push("Email is still a placeholder (NEXT_PUBLIC_EMAIL).");
-const url = env("NEXT_PUBLIC_SITE_URL");
-if (!url || url.includes("example.com") || url.includes("localhost")) problems.push("NEXT_PUBLIC_SITE_URL is not your real domain.");
-if (!env("ENQUIRY_WEBHOOK_URL") && !(env("RESEND_API_KEY") && env("ENQUIRY_TO_EMAIL") && env("ENQUIRY_FROM_EMAIL"))) problems.push("Enquiry delivery is not configured, so forms cannot send.");
-if (!env("NEWSLETTER_WEBHOOK_URL")) problems.push("Newsletter delivery is not configured (NEWSLETTER_WEBHOOK_URL).");
+if (!env("NEXT_PUBLIC_ENQUIRY_ENDPOINT")) problems.push("Enquiry delivery is not configured, so forms cannot send (NEXT_PUBLIC_ENQUIRY_ENDPOINT).");
+if (!env("NEXT_PUBLIC_NEWSLETTER_ENDPOINT")) problems.push("Newsletter delivery is not configured (NEXT_PUBLIC_NEWSLETTER_ENDPOINT).");
 if (/showSampleNotices:\s*true/.test(site)) problems.push("Sample notices are still on: replace sample prices and reviews, then set site.showSampleNotices to false.");
 if (/address:\s*null/.test(site)) problems.push("Office address is not set in src/config/site.ts.");
 

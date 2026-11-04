@@ -9,15 +9,15 @@ export const site = {
   tagline: "Travel and Tourism",
   description:
     "Sterling Travels plans holidays, visas, UAE activities, cruises and Umrah journeys for travellers in the UAE.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   // PLACEHOLDERS: replace before launch. `npm run check:launch` fails until you do.
   phone: {
-    display: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "+971 00 000 0000",
-    tel: process.env.NEXT_PUBLIC_PHONE_TEL ?? "+971000000000",
+    display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+971 00 000 0000",
+    tel: process.env.NEXT_PUBLIC_PHONE_TEL || "+971000000000",
   },
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "971000000000",
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "hello@example.com",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "971000000000",
+  email: process.env.NEXT_PUBLIC_EMAIL || "hello@example.com",
 
   /** Office details. Sections that use them stay hidden until they are filled in. */
   office: {

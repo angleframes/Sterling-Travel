@@ -16,7 +16,7 @@ export function Photo({ src, alt, sizes = "(max-width: 768px) 100vw, 33vw", prio
 
 export function Flag({ code, name, className = "size-16 rounded-full object-cover shadow-card" }: { code: string; name: string; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/flags/${code}.svg`} alt={name ? `Flag of ${name}` : ""} loading="lazy" className={className} />;
+  return <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/flags/${code}.svg`} alt={name ? `Flag of ${name}` : ""} loading="lazy" className={className} />;
 }
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {

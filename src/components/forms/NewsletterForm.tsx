@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Loader2, Send } from "lucide-react";
+import { newsletterEndpoint, postForm } from "@/lib/forms";
 
 type State = { status: "idle" | "sending" | "ok" | "error"; message?: string };
 
@@ -15,17 +16,14 @@ export function NewsletterForm() {
       return;
     }
     setState({ status: "sending" });
-    try {
-      const res = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
-      const data = await res.json();
-      if (res.ok) {
-        setState({ status: "ok", message: "You're on the list. Thank you!" });
-        setEmail("");
-      } else {
-        setState({ status: "error", message: data.message });
-      }
-    } catch {
-      setState({ status: "error", message: "We couldn't reach the server. Please try again." });
+    const result = await postForm(newsletterEndpoint, { email });
+    if (result === "sent") {
+      setState({ status: "ok", message: "You're on the list. Thank you!" });
+      setEmail("");
+    } else if (result === "not_configured") {
+      setState({ status: "error", message: "Newsletter signup isn't available yet, so you have not been subscribed." });
+    } else {
+      setState({ status: "error", message: "We couldn't complete your signup. Please try again later." });
     }
   };
   return (

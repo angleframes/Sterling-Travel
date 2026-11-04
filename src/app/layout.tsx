@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  // Keep sample content out of search results until real content is in place.
+  robots: site.showSampleNotices ? { index: false, follow: false } : undefined,
   openGraph: {
     siteName: site.name,
     type: "website",
