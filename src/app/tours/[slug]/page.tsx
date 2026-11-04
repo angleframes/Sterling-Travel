@@ -29,9 +29,9 @@ export default async function PackagePage({ params }: Props) {
   const related = packages.filter((x) => x.slug !== p.slug && x.kind === p.kind).slice(0, 4);
   return (
     <>
-      <section className="bg-paper pb-10 pt-[140px] md:pt-[170px]">
+      <section className="bg-paper pb-10 pt-[130px] md:pt-[148px]">
         <div className="wrap">
-          <div className="mb-5 rounded-2xl bg-white px-4 py-3 shadow-sm">
+          <div className="mb-5 glass rounded-2xl px-4 py-3 shadow-sm">
             <Breadcrumbs items={[{ label: p.kind === "special" ? "Special Tours" : "Tours", href: p.kind === "special" ? "/special-tours" : "/tours" }, ...(dest ? [{ label: dest.name, href: `/destinations/${dest.slug}` }] : []), { label: p.title }]} />
           </div>
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_370px]">
@@ -42,8 +42,8 @@ export default async function PackagePage({ params }: Props) {
               </div>
               <h1 className="h1 mt-6 !text-[clamp(1.9rem,3.2vw,2.75rem)]">{p.title}</h1>
               <ul className="mt-4 flex flex-wrap gap-2.5 text-sm font-medium text-ink-soft">
-                <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><Clock size={15} className="text-red" aria-hidden />{p.nights} Nights / {p.days} Days</li>
-                <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><CalendarDays size={15} className="text-red" aria-hidden />Next departure {formatDate(p.departure)}</li>
+                <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><Clock size={15} className="text-red" aria-hidden />{p.nights} Nights / {p.days} Days</li>
+                <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><CalendarDays size={15} className="text-red" aria-hidden />Next departure {formatDate(p.departure)}</li>
               </ul>
               <p className="mt-4 text-[17px] leading-relaxed">{p.summary}</p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -71,7 +71,7 @@ export default async function PackagePage({ params }: Props) {
         <section id="policies" className="scroll-mt-48">
           <h2 className="h2 mb-5">Policies &amp; <span className="accent">Terms</span></h2>
           <ul className="grid gap-3 md:grid-cols-2">
-            {defaultPolicies.map((x) => <li key={x} className="flex gap-2.5 rounded-xl bg-paper p-4 text-[15px]"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" aria-hidden />{x}</li>)}
+            {defaultPolicies.map((x) => <li key={x} className="flex gap-2.5 glass rounded-xl p-4 text-[15px]"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" aria-hidden />{x}</li>)}
           </ul>
         </section>
         <FaqBlock items={p.faqs ?? defaultPackageFaqs} />

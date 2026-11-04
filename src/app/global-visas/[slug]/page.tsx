@@ -32,7 +32,7 @@ export default async function VisaDetailPage({ params }: Props) {
           <div className="min-w-0 space-y-12">
             <div>
               <h2 className="h2 mb-5 !text-[28px] md:!text-[32px]">Visa <span className="accent">Types</span></h2>
-              <ul className="grid gap-3 sm:grid-cols-2">{v.types.map((t) => <li key={t} className="flex items-center gap-2.5 rounded-xl border border-line p-4 font-medium text-ink-soft"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-red text-white"><Check size={13} aria-hidden /></span>{t}</li>)}</ul>
+              <ul className="grid gap-3 sm:grid-cols-2">{v.types.map((t) => <li key={t} className="flex items-center gap-2.5 glass rounded-xl p-4 font-medium text-ink-soft"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-red text-white"><Check size={13} aria-hidden /></span>{t}</li>)}</ul>
             </div>
             <div>
               <h2 className="h2 mb-5 !text-[28px] md:!text-[32px]">Documents You'll <span className="accent">Usually Need</span></h2>

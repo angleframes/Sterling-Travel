@@ -6,12 +6,12 @@ import { Flag, Photo } from "./primitives";
 
 export function PackageCard({ p }: { p: TourPackage }) {
   return (
-    <Link href={`/tours/${p.slug}`} className="card lift zoom group flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[5/4] overflow-hidden">
+    <Link href={`/tours/${p.slug}`} className="card lift zoom group flex h-full flex-col p-2">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[16px]">
         <Photo src={p.image} alt={p.title} sizes="(max-width: 640px) 90vw, 300px" />
         <span className="chip absolute left-3 top-3 bg-red text-white"><Plane size={12} aria-hidden />{p.days} Days</span>
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 pt-3.5">
         <p className="eyebrow !text-[0.68rem]">{p.destination}</p>
         <h3 className="mt-1.5 text-[17px] leading-snug transition group-hover:text-red-dark">{p.title}</h3>
         <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-sm">
@@ -26,13 +26,12 @@ export function PackageCard({ p }: { p: TourPackage }) {
 
 export function DestinationCard({ d, tall }: { d: Destination; tall?: boolean }) {
   return (
-    <Link href={`/destinations/${d.slug}`} className={`zoom lift group relative block overflow-hidden rounded-[20px] shadow-card ${tall ? "aspect-[3/4.3]" : "aspect-[4/5]"}`}>
+    <Link href={`/destinations/${d.slug}`} className={`zoom lift group relative block overflow-hidden rounded-[22px] border border-white/60 shadow-card ${tall ? "aspect-[3/4.3]" : "aspect-[4/5]"}`}>
       <Photo src={d.image} alt={d.name} sizes="(max-width: 640px) 90vw, 280px" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-        <h3 className="text-[23px] !text-white">{d.name}</h3>
-        <p className="mt-1 line-clamp-3 text-[13px] leading-snug text-white/90">{d.tagline}</p>
-        <span className="mt-2.5 flex items-center gap-1 text-[13px] font-semibold text-yellow">Explore <ArrowRight size={14} aria-hidden className="transition group-hover:translate-x-1" /></span>
+      <div className="glass-photo absolute inset-x-2.5 bottom-2.5 rounded-2xl p-3.5">
+        <h3 className="text-[21px] !text-white">{d.name}</h3>
+        <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-white/90">{d.tagline}</p>
+        <span className="mt-2 flex items-center gap-1 text-[13px] font-semibold text-yellow">Explore <ArrowRight size={14} aria-hidden className="transition group-hover:translate-x-1" /></span>
       </div>
     </Link>
   );
@@ -52,12 +51,12 @@ export function VisaCard({ v }: { v: Visa }) {
 export function ActivityCard({ a }: { a: Activity }) {
   const off = a.wasPrice ? Math.round((1 - a.price / a.wasPrice) * 100) : 0;
   return (
-    <Link href={`/activities/${a.slug}`} className="card lift zoom group flex h-full flex-col overflow-visible">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-t-[20px]">
+    <Link href={`/activities/${a.slug}`} className="card lift zoom group flex h-full flex-col p-2">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[16px]">
         <Photo src={a.image} alt={a.name} sizes="(max-width: 640px) 90vw, 300px" />
         {off > 0 && <span className="chip absolute left-3 top-3 bg-red text-white">-{off}%</span>}
       </div>
-      <div className="relative flex flex-1 flex-col p-4 pt-6">
+      <div className="relative flex flex-1 flex-col p-3 pt-6">
         <span className="chip absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-yellow uppercase text-black shadow-sm !text-[0.68rem]">{a.badge}</span>
         <h3 className="text-[17px] leading-snug transition group-hover:text-red-dark">{a.name}</h3>
         <p className="mt-1 flex items-center gap-1 text-xs"><Clock size={12} aria-hidden />{a.duration}</p>
@@ -75,12 +74,11 @@ export function ActivityCard({ a }: { a: Activity }) {
 
 export function SpecialCard({ p }: { p: TourPackage }) {
   return (
-    <Link href={`/tours/${p.slug}`} className="zoom lift group relative block h-[420px] overflow-hidden rounded-[22px] shadow-card">
+    <Link href={`/tours/${p.slug}`} className="zoom lift group relative block h-[420px] overflow-hidden rounded-[22px] border border-white/60 shadow-card">
       <Photo src={p.image} alt={p.title} sizes="(max-width: 640px) 85vw, 300px" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
-      {p.badge && <span className="chip absolute left-3.5 top-3.5 bg-black/80 uppercase text-yellow !text-[0.68rem]">{p.badge}</span>}
-      <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <h3 className="text-[22px] leading-tight !text-white">{p.title}</h3>
+            {p.badge && <span className="chip absolute left-3.5 top-3.5 bg-black/80 uppercase text-yellow !text-[0.68rem]">{p.badge}</span>}
+      <div className="glass-photo absolute inset-x-2.5 bottom-2.5 rounded-2xl p-4">
+        <h3 className="text-[20px] leading-tight !text-white">{p.title}</h3>
         <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-yellow">Fixed Departures</p>
         <ul className="mt-2.5 space-y-1 text-[13px] text-white/90">
           <li className="flex items-center gap-2"><CalendarDays size={14} aria-hidden />{p.nights}N/{p.days}D Package</li>
@@ -97,17 +95,17 @@ export function SpecialCard({ p }: { p: TourPackage }) {
 
 export function CruiseCard({ c }: { c: Cruise }) {
   return (
-    <Link href={`/cruises/${c.slug}`} className="card lift zoom group flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <Link href={`/cruises/${c.slug}`} className="card lift zoom group flex h-full flex-col p-2">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[16px]">
         <Photo src={c.image} alt={c.name} sizes="(max-width: 640px) 90vw, 400px" />
         <span className="chip absolute left-3 top-3 bg-ink text-white">{c.nights} Nights</span>
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-3.5">
         <p className="eyebrow !text-[0.68rem]">{c.region}</p>
-        <h3 className="mt-1.5 text-xl transition group-hover:text-red-dark">{c.name}</h3>
+        <h3 className="mt-1.5 text-xl transition group-hover:text-red">{c.name}</h3>
         <p className="mt-2 flex items-start gap-1.5 text-[13px]"><MapPin size={14} className="mt-0.5 shrink-0 text-red" aria-hidden />{c.ports.join(" · ")}</p>
         <div className="mt-auto flex items-center justify-between pt-4">
-          <p className="text-xs">From <b className="block font-display text-lg font-semibold text-ink">{money(c.price)}</b></p>
+          <p className="text-xs">From <b className="block font-display text-lg font-semibold">{money(c.price)}</b></p>
           <span className="btn btn-primary !min-h-10 !py-2 !text-sm">View <ArrowRight size={14} aria-hidden /></span>
         </div>
       </div>

@@ -24,8 +24,8 @@ export default async function CruisePage({ params }: Props) {
     <>
       <PageHero eyebrow={c.region} title={c.name} text={c.summary} image={c.image} crumbs={[{ label: "Cruises", href: "/cruises" }, { label: c.name }]}>
         <ul className="flex flex-wrap gap-2.5 text-sm font-medium text-ink-soft">
-          <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><Clock size={15} className="text-red" aria-hidden />{c.nights} Nights</li>
-          <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><Anchor size={15} className="text-red" aria-hidden />Departs {c.departs}</li>
+          <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><Clock size={15} className="text-red" aria-hidden />{c.nights} Nights</li>
+          <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><Anchor size={15} className="text-red" aria-hidden />Departs {c.departs}</li>
         </ul>
       </PageHero>
       <section className="section !pt-6">
@@ -33,7 +33,7 @@ export default async function CruisePage({ params }: Props) {
           <div className="min-w-0 space-y-10">
             <div>
               <h2 className="h2 mb-5 !text-[28px] md:!text-[32px]">Ports of <span className="accent">Call</span></h2>
-              <ol className="flex flex-wrap items-center gap-2.5">{c.ports.map((p) => <li key={p} className="flex items-center gap-1.5 rounded-full border border-line px-4 py-2 font-medium text-ink-soft"><MapPin size={15} className="text-red" aria-hidden />{p}</li>)}</ol>
+              <ol className="flex flex-wrap items-center gap-2.5">{c.ports.map((p) => <li key={p} className="flex items-center gap-1.5 glass rounded-full px-4 py-2 font-medium text-ink-soft"><MapPin size={15} className="text-red" aria-hidden />{p}</li>)}</ol>
               <p className="mt-3 text-sm text-muted">Sample route. Ports vary by ship and sailing date.</p>
             </div>
             <InclusionsBlock included={c.included} excluded={["Flights to the port unless quoted", "Port fees and gratuities unless quoted", "Shore excursions", "Visas"]} />

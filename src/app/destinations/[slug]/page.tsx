@@ -93,7 +93,7 @@ export default async function DestinationPage({ params }: Props) {
           <div className="text-center">
             <h2 className="h2">Food &amp; Drink to <span className="accent">Try</span></h2>
             <ul className="mt-6 flex flex-wrap justify-center gap-3">
-              {d.food.map((f) => <li key={f} className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[15px] font-medium text-ink-soft"><UtensilsCrossed size={15} className="text-red" aria-hidden />{f}</li>)}
+              {d.food.map((f) => <li key={f} className="flex items-center gap-2 glass rounded-full px-4 py-2 text-[15px] font-medium text-ink-soft"><UtensilsCrossed size={15} className="text-red" aria-hidden />{f}</li>)}
             </ul>
           </div>
           <div className="mt-14"><FaqBlock items={d.faqs ?? defaultPackageFaqs} /></div>

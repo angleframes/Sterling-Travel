@@ -46,7 +46,7 @@ export default async function UmrahDetailPage({ params }: Props) {
             {o.rates && (
               <section id="rates" className="scroll-mt-48">
                 <h2 className="h2 mb-5 !text-[28px] md:!text-[32px]">Package Options &amp; <span className="accent">Room Rates</span></h2>
-                <div className="overflow-x-auto rounded-2xl border border-line">
+                <div className="overflow-x-auto glass rounded-2xl">
                   <table className="w-full min-w-[520px] text-left text-[15px]">
                     <caption className="sr-only">Sample room rates per person</caption>
                     <thead className="bg-ink font-display text-white"><tr><th scope="col" className="p-4 font-medium">Hotel Category</th><th scope="col" className="p-4 font-medium">Quad</th><th scope="col" className="p-4 font-medium">Triple</th><th scope="col" className="p-4 font-medium">Double</th></tr></thead>

@@ -57,7 +57,7 @@ export function EnquiryForm({
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-line bg-white p-7 text-center">
+      <div role="status" className="glass rounded-2xl p-7 text-center">
         <CheckCircle2 size={44} className="mx-auto text-red" aria-hidden />
         <h2 className="mt-3 text-2xl">Enquiry sent</h2>
         <p className="mt-2 text-ink-soft">Thank you, {v.name.split(" ")[0]}. Our team has your message and will reply soon. Nothing has been booked or charged.</p>
@@ -68,7 +68,7 @@ export function EnquiryForm({
 
   const labelCls = dark ? "!text-white" : "";
   return (
-    <form onSubmit={submit} noValidate aria-label={title} className={dark ? "rounded-3xl bg-ink p-5 text-white md:p-8" : "rounded-3xl border border-line bg-white p-5 shadow-card md:p-8"}>
+    <form onSubmit={submit} noValidate aria-label={title} className={dark ? "glass-dark rounded-3xl p-5 text-white md:p-8" : "glass rounded-3xl p-5 shadow-card md:p-8"}>
       <h2 className={`text-2xl md:text-[28px] ${dark ? "!text-white" : ""}`}>{title}</h2>
       {intro && <p className={`mt-2 text-sm ${dark ? "text-white/80" : ""}`}>{intro}</p>}
 

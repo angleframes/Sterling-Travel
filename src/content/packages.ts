@@ -36,7 +36,7 @@ export const defaultPackageFaqs = [
 export const packages: TourPackage[] = [
   {
     slug: "phuket-island-escape", title: "Phuket Island Escape", destination: "Thailand", destinationSlug: "thailand",
-    days: 5, nights: 4, price: 2450, departure: "2027-01-16", kind: "group", badge: "Beach",
+    days: 5, nights: 4, price: 55999, departure: "2027-01-16", kind: "group", badge: "Beach",
     summary: "Four relaxed nights on the Andaman coast with a full-day island cruise and a Phuket city tour.",
     image: media.thailand,
     itinerary: [
@@ -49,7 +49,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "georgia-caucasus-discovery", title: "Georgia Caucasus Discovery", destination: "Georgia", destinationSlug: "georgia",
-    days: 5, nights: 4, price: 2190, departure: "2027-02-06", kind: "group", badge: "Popular",
+    days: 5, nights: 4, price: 49999, departure: "2027-02-06", kind: "group", badge: "Popular",
     summary: "Tbilisi's old town, the ancient capital of Mtskheta and a mountain drive towards Kazbegi.",
     image: media.georgia2,
     itinerary: [
@@ -62,7 +62,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "istanbul-cappadocia-classic", title: "Istanbul & Cappadocia Classic", destination: "Turkey", destinationSlug: "turkey",
-    days: 6, nights: 5, price: 3650, departure: "2027-03-13", kind: "group", badge: "Best Seller",
+    days: 6, nights: 5, price: 83999, departure: "2027-03-13", kind: "group", badge: "Best Seller",
     summary: "Three nights in historic Istanbul and two among the cave hotels and valleys of Cappadocia.",
     image: media.turkey,
     itinerary: [
@@ -76,7 +76,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "baku-and-gabala-getaway", title: "Baku & Gabala Getaway", destination: "Azerbaijan", destinationSlug: "azerbaijan",
-    days: 5, nights: 4, price: 2290, departure: "2027-02-20", kind: "group",
+    days: 5, nights: 4, price: 52999, departure: "2027-02-20", kind: "group",
     summary: "City sights in Baku and a day of mountain air and cable cars in Gabala.",
     image: media.azerbaijan,
     itinerary: [
@@ -89,7 +89,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "singapore-family-break", title: "Singapore Family Break", destination: "Singapore", destinationSlug: "singapore",
-    days: 5, nights: 4, price: 3890, departure: "2027-04-03", kind: "group", badge: "Family",
+    days: 5, nights: 4, price: 88999, departure: "2027-04-03", kind: "group", badge: "Family",
     summary: "Gardens, Sentosa and an easy pace for travelling with children.",
     image: media.singapore,
     itinerary: [
@@ -102,7 +102,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "japan-spring-highlights", title: "Japan Spring Highlights", destination: "Japan", destinationSlug: "japan",
-    days: 7, nights: 6, price: 8950, departure: "2027-03-27", kind: "group", badge: "Seasonal",
+    days: 7, nights: 6, price: 205999, departure: "2027-03-27", kind: "group", badge: "Seasonal",
     summary: "Tokyo, Mount Fuji views and Kyoto during blossom season, with a bullet-train journey.",
     image: media.japan,
     itinerary: [
@@ -117,7 +117,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "bali-culture-and-coast", title: "Bali Culture & Coast", destination: "Bali", destinationSlug: "bali",
-    days: 6, nights: 5, price: 4190, departure: "2027-05-08", kind: "group",
+    days: 6, nights: 5, price: 95999, departure: "2027-05-08", kind: "group",
     summary: "Temples and rice terraces around Ubud, then time by the beach.",
     image: media.bali,
     itinerary: [
@@ -131,7 +131,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "vietnam-north-to-centre", title: "Vietnam North to Centre", destination: "Vietnam", destinationSlug: "vietnam",
-    days: 7, nights: 6, price: 4790, departure: "2027-02-27", kind: "group",
+    days: 7, nights: 6, price: 109999, departure: "2027-02-27", kind: "group",
     summary: "Hanoi, an overnight Ha Long Bay cruise and the lantern town of Hoi An.",
     image: media.vietnam,
     itinerary: [
@@ -146,7 +146,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "egypt-pharaohs-and-nile", title: "Egypt: Pharaohs & the Nile", destination: "Egypt", destinationSlug: "egypt",
-    days: 6, nights: 5, price: 3990, departure: "2027-01-30", kind: "group",
+    days: 6, nights: 5, price: 91999, departure: "2027-01-30", kind: "group",
     summary: "The pyramids at Giza, then the temples of Luxor with a guide.",
     image: media.egypt,
     itinerary: [
@@ -160,7 +160,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "kathmandu-and-pokhara", title: "Kathmandu & Pokhara", destination: "Nepal", destinationSlug: "nepal",
-    days: 5, nights: 4, price: 2690, departure: "2027-03-20", kind: "group",
+    days: 5, nights: 4, price: 61999, departure: "2027-03-20", kind: "group",
     summary: "Temple squares, a lakeside town and a Himalayan sunrise.",
     image: media.nepal,
     itinerary: [
@@ -173,7 +173,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "maldives-lagoon-retreat", title: "Maldives Lagoon Retreat", destination: "Maldives", destinationSlug: "maldives",
-    days: 4, nights: 3, price: 5650, departure: "2027-02-13", kind: "group", badge: "Honeymoon",
+    days: 4, nights: 3, price: 129999, departure: "2027-02-13", kind: "group", badge: "Honeymoon",
     summary: "Three nights in a resort with transfers and a meal plan included.",
     image: media.maldives,
     itinerary: [
@@ -185,7 +185,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "kuala-lumpur-and-langkawi", title: "Kuala Lumpur & Langkawi", destination: "Malaysia", destinationSlug: "malaysia",
-    days: 6, nights: 5, price: 3350, departure: "2027-04-17", kind: "group",
+    days: 6, nights: 5, price: 76999, departure: "2027-04-17", kind: "group",
     summary: "City sights with a relaxing island finish.",
     image: media.malaysia,
     itinerary: [
@@ -200,7 +200,7 @@ export const packages: TourPackage[] = [
   // Special tours
   {
     slug: "europe-winter-wonder", title: "Europe Winter Wonder: Six Countries", destination: "Europe", destinationSlug: "italy",
-    days: 9, nights: 8, price: 8250, departure: "2026-12-12", kind: "special", badge: "Popular",
+    days: 9, nights: 8, price: 189999, departure: "2026-12-12", kind: "special", badge: "Popular",
     summary: "A fixed-departure winter route through Switzerland, Italy, Austria, Germany and more.",
     image: media.switzerland2,
     itinerary: [
@@ -217,7 +217,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "school-holiday-europe", title: "School Holiday Europe", destination: "Europe", destinationSlug: "italy",
-    days: 7, nights: 6, price: 6890, departure: "2026-12-19", kind: "special", badge: "Family",
+    days: 7, nights: 6, price: 157999, departure: "2026-12-19", kind: "special", badge: "Family",
     summary: "A shorter family-paced group tour timed around UAE school holidays.",
     image: media.italy2,
     itinerary: [
@@ -232,7 +232,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "nordic-national-day-escape", title: "Nordic National Day Escape", destination: "Finland", destinationSlug: "",
-    days: 7, nights: 6, price: 5750, departure: "2026-11-27", kind: "special", badge: "National Day",
+    days: 7, nights: 6, price: 131999, departure: "2026-11-27", kind: "special", badge: "National Day",
     summary: "Helsinki and the Baltic capitals over the UAE National Day long weekend.",
     image: media.helsinki,
     itinerary: [
@@ -247,7 +247,7 @@ export const packages: TourPackage[] = [
   },
   {
     slug: "usa-east-coast-highlights", title: "USA East Coast Highlights", destination: "USA", destinationSlug: "usa",
-    days: 11, nights: 10, price: 12850, departure: "2027-04-10", kind: "special", badge: "Fixed Departure",
+    days: 11, nights: 10, price: 295999, departure: "2027-04-10", kind: "special", badge: "Fixed Departure",
     summary: "New York, Philadelphia, Washington DC, Niagara Falls and Boston on one guided route.",
     image: media.usa,
     itinerary: [

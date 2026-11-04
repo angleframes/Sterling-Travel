@@ -12,7 +12,7 @@ const uniq = <T,>(a: T[]) => [...new Set(a)];
 
 function SearchBox({ value, onChange, placeholder, label }: { value: string; onChange: (v: string) => void; placeholder: string; label: string }) {
   return (
-    <div className="flex w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-5 pr-1.5 shadow-card focus-within:border-red">
+    <div className="flex w-full max-w-xl items-center gap-2 glass rounded-full py-1.5 pl-5 pr-1.5 shadow-card focus-within:border-red">
       <Search size={18} className="shrink-0 text-red" aria-hidden />
       <label className="sr-only" htmlFor="list-search">{label}</label>
       <input id="list-search" type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-h-10 w-full min-w-0 bg-transparent text-[15px] text-ink outline-none" />

@@ -43,7 +43,7 @@ export default function ContactPage() {
               <ul className="mt-5 space-y-3">
                 {why.map(({ t, d, I }) => <li key={t} className="card flex items-center gap-4 p-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-tint text-red"><I size={20} aria-hidden /></span><span><b className="block font-display font-medium text-ink-soft">{t}</b><span className="text-sm">{d}</span></span></li>)}
               </ul>
-              <div className="mt-5 rounded-2xl bg-paper p-5">
+              <div className="mt-5 glass rounded-2xl p-5">
                 <h3 className="text-lg">Office Hours</h3>
                 <p className="mt-1.5 flex items-center gap-2 text-[15px]"><Clock size={16} className="text-red" aria-hidden />{site.office.hours}</p>
                 {site.office.address && (

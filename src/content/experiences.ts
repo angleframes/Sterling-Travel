@@ -9,35 +9,35 @@ const safariKnow = ["Not suitable during pregnancy or for those with back condit
 export const activities: Activity[] = [
   {
     slug: "dubai-red-dune-safari", name: "Dubai Red Dune Safari", emirate: "Dubai", category: "Desert Safari",
-    duration: "About 6 hours", price: 165, wasPrice: 195, unit: "Person", badge: "Best Seller", image: media.safariSuv,
+    duration: "About 6 hours", price: 3799, wasPrice: 4499, unit: "Person", badge: "Best Seller", image: media.safariSuv,
     features: ["4x4 Pickup", "Dune Drive", "Camel Ride"],
     summary: "An evening of dune driving, sunset photos and a desert camp dinner, a classic first UAE experience.",
     included: safariIncluded, notIncluded: safariNotIncluded, know: safariKnow,
   },
   {
     slug: "abu-dhabi-desert-evening", name: "Abu Dhabi Desert Evening", emirate: "Abu Dhabi", category: "Desert Safari",
-    duration: "About 6 hours", price: 210, wasPrice: 260, unit: "Person", badge: "Fast Track", image: media.safariDune,
+    duration: "About 6 hours", price: 4799, wasPrice: 5999, unit: "Person", badge: "Fast Track", image: media.safariDune,
     features: ["4x4 Pickup", "Dune Drive", "BBQ Dinner"],
     summary: "Golden Abu Dhabi dunes with a relaxed camp evening under the stars.",
     included: safariIncluded, notIncluded: safariNotIncluded, know: safariKnow,
   },
   {
     slug: "sharjah-camel-trail-safari", name: "Sharjah Camel Trail Safari", emirate: "Sharjah", category: "Desert Safari",
-    duration: "About 5 hours", price: 180, wasPrice: 199, unit: "Person", badge: "Desert Escape", image: media.camels,
+    duration: "About 5 hours", price: 4099, wasPrice: 4599, unit: "Person", badge: "Desert Escape", image: media.camels,
     features: ["4x4 Pickup", "Camel Trek", "Dinner"],
     summary: "A gentler desert outing with extra time on camelback through the Sharjah dunes.",
     included: safariIncluded, notIncluded: safariNotIncluded, know: safariKnow,
   },
   {
     slug: "ras-al-khaimah-desert-convoy", name: "RAK Desert Convoy", emirate: "Ras Al Khaimah", category: "Desert Safari",
-    duration: "About 5 hours", price: 175, wasPrice: 195, unit: "Person", badge: "Adventure", image: media.safariConvoy,
+    duration: "About 5 hours", price: 3999, wasPrice: 4499, unit: "Person", badge: "Adventure", image: media.safariConvoy,
     features: ["4x4 Pickup", "Dune Drive", "Camel Ride"],
     summary: "Quieter dunes and mountain views in the northern emirates.",
     included: safariIncluded, notIncluded: safariNotIncluded, know: safariKnow,
   },
   {
     slug: "dubai-marina-dinner-cruise", name: "Dubai Marina Dinner Cruise", emirate: "Dubai", category: "On the Water",
-    duration: "About 2 hours", price: 190, wasPrice: 225, unit: "Person", badge: "Popular", image: media.marina,
+    duration: "About 2 hours", price: 4399, wasPrice: 5199, unit: "Person", badge: "Popular", image: media.marina,
     features: ["Dinner", "Live Show", "Marina Views"],
     summary: "Glide past the Marina towers on a traditional-style dhow with a buffet dinner.",
     included: ["Welcome drink", "International buffet", "Onboard entertainment"],
@@ -46,7 +46,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "musandam-dhow-day-trip", name: "Musandam Dhow Day Trip", emirate: "Ras Al Khaimah", category: "On the Water",
-    duration: "Full day", price: 320, wasPrice: 360, unit: "Person", badge: "Must See", image: media.musandam,
+    duration: "Full day", price: 7399, wasPrice: 8299, unit: "Person", badge: "Must See", image: media.musandam,
     features: ["Dhow Cruise", "Lunch", "Transfers"],
     summary: "Cross into Oman's fjord-like coast for swimming, snorkelling and dolphin spotting.",
     included: ["Return transfers", "Dhow cruise", "Lunch and soft drinks", "Snorkelling gear"],
@@ -55,7 +55,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "desert-sunrise-balloon", name: "Desert Sunrise Balloon", emirate: "Dubai", category: "Adventure",
-    duration: "About 4 hours", price: 1150, wasPrice: 1250, unit: "Person", badge: "Top Rated", image: media.balloon,
+    duration: "About 4 hours", price: 25999, wasPrice: 28999, unit: "Person", badge: "Top Rated", image: media.balloon,
     features: ["Balloon Flight", "Breakfast", "Transfers"],
     summary: "Float over the dunes at first light, followed by a desert breakfast.",
     included: ["Hotel pickup", "Balloon flight of about an hour", "Breakfast"],
@@ -64,7 +64,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "tandem-skydive-experience", name: "Tandem Skydive Experience", emirate: "Dubai", category: "Adventure",
-    duration: "2 to 4 hours", price: 1890, wasPrice: 1990, unit: "Person", badge: "Thrilling", image: media.skydive,
+    duration: "2 to 4 hours", price: 42999, wasPrice: 45999, unit: "Person", badge: "Thrilling", image: media.skydive,
     features: ["Instructor", "Freefall", "Photo Option"],
     summary: "Jump with a certified instructor and take in the coastline as you descend.",
     included: ["Tandem jump", "Instructor and safety briefing"],
@@ -73,7 +73,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "abu-dhabi-city-tour", name: "Abu Dhabi City Tour", emirate: "Abu Dhabi", category: "Sightseeing",
-    duration: "Full day", price: 240, unit: "Person", badge: "Culture", image: media.mosque,
+    duration: "Full day", price: 5499, unit: "Person", badge: "Culture", image: media.mosque,
     features: ["Grand Mosque", "Corniche", "Transfers"],
     summary: "Visit the Sheikh Zayed Grand Mosque and the highlights of the UAE's capital in a day.",
     included: ["Return transfers from Dubai", "Guide", "Stops as listed"],
@@ -82,7 +82,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "dubai-old-and-new-tour", name: "Dubai Old & New Tour", emirate: "Dubai", category: "Sightseeing",
-    duration: "About 5 hours", price: 135, unit: "Person", badge: "First Timers", image: media.burjAlArab,
+    duration: "About 5 hours", price: 3099, unit: "Person", badge: "First Timers", image: media.burjAlArab,
     features: ["Abra Ride", "Souks", "Skyline Stops"],
     summary: "From the creek and spice souks to Jumeirah's beachfront landmarks.",
     included: ["Hotel pickup", "Guide", "Abra ride"],
@@ -91,7 +91,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "romantic-rooftop-dinner", name: "Romantic Rooftop Dinner", emirate: "Dubai", category: "Dining",
-    duration: "2 to 3 hours", price: 780, unit: "Couple", badge: "For Two", image: media.dining,
+    duration: "2 to 3 hours", price: 17999, unit: "Couple", badge: "For Two", image: media.dining,
     features: ["Set Menu", "Private Table", "City Views"],
     summary: "A set dinner for two at a private table, perfect for anniversaries and proposals.",
     included: ["Set menu for two", "Private table setup"],
@@ -100,7 +100,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "sharjah-heritage-day", name: "Sharjah Heritage Day", emirate: "Sharjah", category: "Sightseeing",
-    duration: "About 5 hours", price: 150, unit: "Person", badge: "Culture", image: media.cameraPassport,
+    duration: "About 5 hours", price: 3399, unit: "Person", badge: "Culture", image: media.cameraPassport,
     features: ["Museums", "Souks", "Transfers"],
     summary: "Explore the UAE's cultural capital, with its museums, heritage quarter and blue souk.",
     included: ["Return transfers", "Guide"],
@@ -114,12 +114,12 @@ export const activityBySlug = (slug: string) => activities.find((a) => a.slug ==
 const cruiseIncluded = ["Cabin in your chosen category", "Main meals on board", "Onboard entertainment", "Help with documents and boarding"];
 
 export const cruises: Cruise[] = [
-  { slug: "arabian-gulf-explorer", name: "Arabian Gulf Explorer", region: "Arabian Gulf", nights: 7, price: 3250, departs: "Dubai", ports: ["Dubai", "Abu Dhabi", "Sir Bani Yas", "Doha", "Muscat"], image: media.cruiseSea, summary: "Sail from home on a round-trip route through the Gulf's modern cities and Oman's rugged coast.", included: cruiseIncluded },
-  { slug: "gulf-long-weekend", name: "Gulf Long Weekend", region: "Arabian Gulf", nights: 4, price: 1890, departs: "Dubai", ports: ["Dubai", "Muscat", "Khasab"], image: media.cruiseSunset, summary: "A short, easy sailing that is ideal for a first-time cruiser.", included: cruiseIncluded },
-  { slug: "western-mediterranean-classic", name: "Western Mediterranean Classic", region: "Mediterranean", nights: 7, price: 5450, departs: "Barcelona", ports: ["Barcelona", "Marseille", "Genoa", "Naples", "Palma"], image: media.cruise, summary: "Spain, France and Italy in one voyage, with only one hotel to unpack in.", included: cruiseIncluded },
-  { slug: "greek-isles-voyage", name: "Greek Isles Voyage", region: "Mediterranean", nights: 7, price: 5890, departs: "Piraeus", ports: ["Athens", "Mykonos", "Santorini", "Kusadasi", "Crete"], image: media.cruiseDay, summary: "Whitewashed villages, ancient ruins and blue Aegean waters.", included: cruiseIncluded },
-  { slug: "norwegian-fjords", name: "Norwegian Fjords", region: "Northern Europe", nights: 7, price: 6450, departs: "Southampton", ports: ["Southampton", "Stavanger", "Geiranger", "Bergen"], image: media.cruise, summary: "Waterfalls, steep valleys and long summer light.", included: cruiseIncluded },
-  { slug: "southeast-asia-sailing", name: "Southeast Asia Sailing", region: "Asia", nights: 5, price: 3690, departs: "Singapore", ports: ["Singapore", "Phuket", "Langkawi", "Penang"], image: media.thailand2, summary: "Warm seas and island stops from one of Asia's great hubs.", included: cruiseIncluded },
+  { slug: "arabian-gulf-explorer", name: "Arabian Gulf Explorer", region: "Arabian Gulf", nights: 7, price: 74999, departs: "Dubai", ports: ["Dubai", "Abu Dhabi", "Sir Bani Yas", "Doha", "Muscat"], image: media.cruiseSea, summary: "Sail from home on a round-trip route through the Gulf's modern cities and Oman's rugged coast.", included: cruiseIncluded },
+  { slug: "gulf-long-weekend", name: "Gulf Long Weekend", region: "Arabian Gulf", nights: 4, price: 42999, departs: "Dubai", ports: ["Dubai", "Muscat", "Khasab"], image: media.cruiseSunset, summary: "A short, easy sailing that is ideal for a first-time cruiser.", included: cruiseIncluded },
+  { slug: "western-mediterranean-classic", name: "Western Mediterranean Classic", region: "Mediterranean", nights: 7, price: 124999, departs: "Barcelona", ports: ["Barcelona", "Marseille", "Genoa", "Naples", "Palma"], image: media.cruise, summary: "Spain, France and Italy in one voyage, with only one hotel to unpack in.", included: cruiseIncluded },
+  { slug: "greek-isles-voyage", name: "Greek Isles Voyage", region: "Mediterranean", nights: 7, price: 134999, departs: "Piraeus", ports: ["Athens", "Mykonos", "Santorini", "Kusadasi", "Crete"], image: media.cruiseDay, summary: "Whitewashed villages, ancient ruins and blue Aegean waters.", included: cruiseIncluded },
+  { slug: "norwegian-fjords", name: "Norwegian Fjords", region: "Northern Europe", nights: 7, price: 147999, departs: "Southampton", ports: ["Southampton", "Stavanger", "Geiranger", "Bergen"], image: media.cruise, summary: "Waterfalls, steep valleys and long summer light.", included: cruiseIncluded },
+  { slug: "southeast-asia-sailing", name: "Southeast Asia Sailing", region: "Asia", nights: 5, price: 84999, departs: "Singapore", ports: ["Singapore", "Phuket", "Langkawi", "Penang"], image: media.thailand2, summary: "Warm seas and island stops from one of Asia's great hubs.", included: cruiseIncluded },
 ];
 
 export const cruiseBySlug = (slug: string) => cruises.find((c) => c.slug === slug);
@@ -130,9 +130,9 @@ export const umrahOptions: UmrahOption[] = [
     summary: "A six-day journey with flights, hotels in Makkah and Madinah, ground transport and guided ziyarah. We confirm all details in a written quote before you pay.",
     highlights: ["Return flights from the UAE", "Three nights in Makkah, two in Madinah", "Guided ziyarah in both cities", "Umrah visa assistance"],
     rates: [
-      { hotel: "Standard hotels", quad: 2950, triple: 3250, double: 3650 },
-      { hotel: "Comfort hotels", quad: 3650, triple: 3990, double: 4550 },
-      { hotel: "Premium hotels near the Haram", quad: 4950, triple: 5450, double: 6250 },
+      { hotel: "Standard hotels", quad: 67999, triple: 74999, double: 83999 },
+      { hotel: "Comfort hotels", quad: 83999, triple: 91999, double: 104999 },
+      { hotel: "Premium hotels near the Haram", quad: 113999, triple: 124999, double: 143999 },
     ],
     itinerary: [
       { title: "UAE to Jeddah and Makkah", text: "Fly to Jeddah and transfer to your Makkah hotel. Perform Umrah at your own pace." },
@@ -154,8 +154,8 @@ export const umrahOptions: UmrahOption[] = [
     summary: "Travel overland by coach with group support, and hotels in Makkah and Madinah. It is a good choice for those on a budget with time to spare.",
     highlights: ["Air-conditioned coach from the UAE", "Hotels in Makkah and Madinah", "Group leader support", "Umrah visa assistance"],
     rates: [
-      { hotel: "Standard hotels", quad: 1350, triple: 1490, double: 1750 },
-      { hotel: "Comfort hotels", quad: 1690, triple: 1890, double: 2250 },
+      { hotel: "Standard hotels", quad: 30999, triple: 33999, double: 39999 },
+      { hotel: "Comfort hotels", quad: 38999, triple: 42999, double: 51999 },
     ],
     itinerary: [
       { title: "Depart the UAE", text: "Board the coach and cross the border with your group leader." },

@@ -25,8 +25,8 @@ export default async function ActivityPage({ params }: Props) {
     <>
       <PageHero eyebrow={a.badge} title={a.name} text={a.summary} image={a.image} crumbs={[{ label: "Activities", href: "/activities" }, { label: a.name }]}>
         <ul className="flex flex-wrap gap-2.5 text-sm font-medium text-ink-soft">
-          <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><Clock size={15} className="text-red" aria-hidden />{a.duration}</li>
-          <li className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 shadow-sm"><MapPin size={15} className="text-red" aria-hidden />{a.emirate}</li>
+          <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><Clock size={15} className="text-red" aria-hidden />{a.duration}</li>
+          <li className="flex items-center gap-1.5 glass rounded-full px-3.5 py-2"><MapPin size={15} className="text-red" aria-hidden />{a.emirate}</li>
         </ul>
       </PageHero>
       <section className="section !pt-6">
@@ -34,7 +34,7 @@ export default async function ActivityPage({ params }: Props) {
           <div className="min-w-0 space-y-10">
             <div>
               <h2 className="h2 mb-4 !text-[28px] md:!text-[32px]">Experience <span className="accent">Highlights</span></h2>
-              <ul className="grid gap-3 sm:grid-cols-3">{a.features.map((f) => <li key={f} className="flex items-center gap-2 rounded-xl border border-line p-4 font-medium text-ink-soft"><CheckCircle2 size={18} className="shrink-0 text-red" aria-hidden />{f}</li>)}</ul>
+              <ul className="grid gap-3 sm:grid-cols-3">{a.features.map((f) => <li key={f} className="flex items-center gap-2 glass rounded-xl p-4 font-medium text-ink-soft"><CheckCircle2 size={18} className="shrink-0 text-red" aria-hidden />{f}</li>)}</ul>
             </div>
             <InclusionsBlock included={a.included} excluded={a.notIncluded} />
             <div>

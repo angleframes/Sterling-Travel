@@ -20,7 +20,7 @@ const perks = [
 export default function UaeVisasPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-14 pt-[150px] md:pt-[180px]">
+      <section className="relative overflow-hidden pb-14 pt-[130px] md:pt-[152px]">
         <Photo src={media.burjAlArab} alt="" priority sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/60" />
         <div className="wrap relative grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">

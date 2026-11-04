@@ -6,8 +6,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", weight: ["400", "500", "600", "700"], display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], variable: "--font-poppins", weight: ["400", "500", "600"], display: "swap" });
+const outfit = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-outfit", weight: ["400", "500", "600", "700"], display: "swap" });
+const poppins = Poppins({ subsets: ["latin", "latin-ext"], variable: "--font-poppins", weight: ["400", "500", "600"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

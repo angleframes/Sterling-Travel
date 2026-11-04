@@ -129,7 +129,7 @@ export function Footer() {
             <h2 className="mb-4 text-base font-semibold">Newsletter</h2>
             <p className="mb-3 text-sm">Get travel ideas and offers straight to your inbox.</p>
             <NewsletterForm />
-            <Link href="/contact" className="mt-3 flex items-center gap-3 rounded-xl border border-line bg-white p-3 hover:border-red">
+            <Link href="/contact" className="mt-3 flex items-center gap-3 glass rounded-xl p-3 hover:border-red">
               <Headset size={22} className="shrink-0 text-red" aria-hidden />
               <span className="text-xs"><b className="block text-ink-soft">Need help choosing?</b>Our team is happy to advise.</span>
             </Link>

@@ -27,7 +27,7 @@ export type TourPackage = {
   destinationSlug: string;
   days: number;
   nights: number;
-  /** Sample starting price in AED. Replace with real prices. */
+  /** Sample starting price in INR. Replace with real prices. */
   price: number;
   departure: string;
   kind: "group" | "special";

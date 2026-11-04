@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Search", description: "Search tours,
 
 export default function SearchPage() {
   return (
-    <section className="min-h-[70vh] bg-paper pb-16 pt-[160px] md:pt-[190px]">
+    <section className="min-h-[70vh] bg-paper pb-16 pt-[136px] md:pt-[160px]">
       <div className="wrap">
         <div className="mb-7 text-center">
           <h1 className="h1">Where to <span className="accent">Next?</span></h1>

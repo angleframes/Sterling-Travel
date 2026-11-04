@@ -39,7 +39,7 @@ export function SearchClient() {
 
   return (
     <>
-      <form role="search" onSubmit={(e) => { e.preventDefault(); go(q); }} className="mx-auto flex max-w-2xl items-center gap-2 rounded-2xl border border-line bg-white p-2 pl-4 shadow-card focus-within:border-red">
+      <form role="search" onSubmit={(e) => { e.preventDefault(); go(q); }} className="mx-auto flex max-w-2xl items-center gap-2 glass rounded-2xl p-2 pl-4 shadow-card focus-within:border-red">
         <Search size={20} className="shrink-0 text-red" aria-hidden />
         <label htmlFor="page-search" className="sr-only">Search destinations, tours, visas or activities</label>
         <input id="page-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search destinations, tours or activities..." className="min-h-11 w-full min-w-0 bg-transparent text-[16px] text-ink outline-none" />
@@ -47,7 +47,7 @@ export function SearchClient() {
       </form>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
         <span className="flex items-center gap-1 text-sm"><Sparkles size={14} className="text-yellow-dark" aria-hidden />Trending:</span>
-        {trending.map((t) => <button key={t} onClick={() => go(t)} className="min-h-9 cursor-pointer rounded-full border border-line bg-white px-3.5 text-[13px] font-medium text-ink-soft transition hover:border-red hover:text-red-dark">{t}</button>)}
+        {trending.map((t) => <button key={t} onClick={() => go(t)} className="min-h-9 cursor-pointer rounded-full border border-white/80 bg-white/55 px-3.5 backdrop-blur-md text-[13px] font-medium text-ink-soft transition hover:border-red hover:text-red-dark">{t}</button>)}
       </div>
 
       <div className="mt-12">

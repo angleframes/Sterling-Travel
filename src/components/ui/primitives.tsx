@@ -71,12 +71,10 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
 /** Interior page hero: photo on the right, fading to white behind the text. */
 export function PageHero({ eyebrow, title, accent, text, image, crumbs, children }: { eyebrow?: string; title: string; accent?: string; text?: string; image: string; crumbs: { label: string; href?: string }[]; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-white pb-12 pt-[150px] md:pb-16 md:pt-[180px]">
-      <div className="absolute inset-y-0 right-0 w-full md:w-[68%]">
-        <Photo src={image} alt="" priority sizes="(max-width: 768px) 100vw, 70vw" />
+    <section className="relative overflow-hidden pb-12 pt-[130px] md:pb-16 md:pt-[152px]">
+      <div className="hero-photo-mask absolute inset-y-0 right-0 w-full lg:w-[72%]">
+        <Photo src={image} alt="" priority sizes="(max-width: 1024px) 100vw, 72vw" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white/80 md:bg-gradient-to-r md:from-white md:from-[34%] md:via-white/80 md:via-[58%] md:to-white/5" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent" />
       <div className="wrap relative">
         <Breadcrumbs items={crumbs} />
         <div className="mt-6 max-w-[620px]">
@@ -100,7 +98,7 @@ export function FilterTabs<T extends string>({ options, value, onChange, label }
           key={o}
           aria-pressed={o === value}
           onClick={() => onChange(o)}
-          className={`min-h-10 shrink-0 cursor-pointer rounded-full border px-5 font-display text-sm font-medium transition ${o === value ? "border-red bg-red text-white shadow-md" : "border-line bg-white text-ink-soft hover:border-red hover:text-red-dark"}`}
+          className={`min-h-10 shrink-0 cursor-pointer rounded-full border px-5 font-display text-sm font-medium transition ${o === value ? "border-red bg-red text-white shadow-md" : "border-white/80 bg-white/55 text-ink-soft backdrop-blur-md hover:border-red hover:text-red-dark"}`}
         >
           {o}
         </button>
@@ -129,7 +127,7 @@ export function Carousel({ children, label, itemClass = "w-[82%] sm:w-[46%] lg:w
   };
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className="relative">
-      <div ref={ref} onScroll={update} className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 pb-8 pt-4 lg:gap-5">
+      <div ref={ref} onScroll={update} className="no-scrollbar -mx-4 -mb-5 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 pb-14 pt-4 md:-mx-6 md:scroll-px-6 md:px-6 lg:gap-5">
         {children.map((c, i) => <div key={i} className={`shrink-0 snap-start ${itemClass}`}>{c}</div>)}
       </div>
       {!(edge.start && edge.end) && (
@@ -155,7 +153,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="space-y-3">
       {items.map((it, i) => (
-        <div key={it.q} className="rounded-2xl border border-line bg-white">
+        <div key={it.q} className="glass rounded-2xl">
           <h3>
             <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 p-4 text-left font-display text-[17px] font-medium text-ink-soft hover:text-red-dark">
               {it.q}
@@ -177,7 +175,7 @@ export function SampleNote({ children = "Prices shown are sample figures. We con
 
 export function SubNav({ items }: { items: { label: string; href: string }[] }) {
   return (
-    <nav aria-label="On this page" className="sticky top-[132px] z-30 hidden border-y border-line bg-white/95 backdrop-blur md:block xl:top-[150px]">
+    <nav aria-label="On this page" className="sticky top-[62px] z-30 hidden border-y border-white/70 bg-white/70 backdrop-blur-xl md:block xl:top-[62px]">
       <ul className="wrap no-scrollbar flex gap-1 overflow-x-auto py-2">
         {items.map((i) => (
           <li key={i.href}><a href={i.href} className="flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 font-display text-sm font-medium text-ink-soft transition hover:bg-red-tint hover:text-red-dark"><ChevronsRight size={13} className="text-red" aria-hidden />{i.label}</a></li>

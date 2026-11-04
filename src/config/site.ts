@@ -32,8 +32,6 @@ export const site = {
     instagram: null as string | null,
   },
 
-  currency: "AED",
-
   /**
    * While true, the site clearly labels sample prices and sample testimonials.
    * Set to false once real prices and consented reviews are in src/content.

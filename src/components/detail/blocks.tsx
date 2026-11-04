@@ -10,8 +10,8 @@ import { Accordion, Reveal, SampleNote } from "@/components/ui/primitives";
 export function PriceCard({ about, price, unit = "per person", note, label = "Starting from" }: { about: string; price?: number; unit?: string; note?: string; label?: string }) {
   const msg = `Hello ${site.name}, I'm interested in: ${about}. Please share availability and the current price.`;
   return (
-    <aside className="overflow-hidden rounded-[22px] bg-ink p-2.5 text-white shadow-lift" aria-label="Enquire about this trip">
-      <div className="rounded-[18px] bg-white p-5 text-body">
+    <aside className="overflow-hidden glass-dark rounded-[22px] p-2.5" aria-label="Enquire about this trip">
+      <div className="bg-white/95 rounded-[18px] p-5 text-body">
         <p className="font-display text-sm italic text-red-dark">Plan Your Trip</p>
         {price ? (
           <>
@@ -43,7 +43,7 @@ export function ItineraryList({ days }: { days: ItineraryDay[] }) {
     <ol className="relative space-y-4 border-l-2 border-dashed border-red/30 pl-6 md:pl-8">
       {days.map((d, i) => (
         <li key={i} className="relative">
-          <span className="absolute -left-[42px] top-4 grid size-9 place-items-center rounded-full bg-red font-display text-xs font-semibold text-white ring-4 ring-white md:-left-[50px]">{String(i + 1).padStart(2, "0")}</span>
+          <span className="absolute -left-[42px] top-4 grid size-9 place-items-center rounded-full bg-red font-display text-xs font-semibold text-white ring-4 ring-white/70 md:-left-[50px]">{String(i + 1).padStart(2, "0")}</span>
           <div className="card p-4 md:p-5">
             <h3 className="text-[18px]"><span className="text-red-dark">Day {i + 1}</span> <span className="text-muted">·</span> {d.title}</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed">{d.text}</p>
@@ -57,11 +57,11 @@ export function ItineraryList({ days }: { days: ItineraryDay[] }) {
 export function InclusionsBlock({ included, excluded, includedTitle = "What's Included", excludedTitle = "What's Not Included" }: { included: string[]; excluded: string[]; includedTitle?: string; excludedTitle?: string }) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <div className="rounded-2xl border border-line bg-white p-5 md:p-6">
+      <div className="glass rounded-2xl p-5 md:p-6">
         <h3 className="text-xl">{includedTitle}</h3>
         <ul className="mt-3 space-y-2.5">{included.map((x) => <li key={x} className="flex gap-2.5 text-[15px]"><span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red text-white"><Check size={12} aria-hidden /></span>{x}</li>)}</ul>
       </div>
-      <div className="rounded-2xl border border-line bg-paper p-5 md:p-6">
+      <div className="glass rounded-2xl p-5 md:p-6">
         <h3 className="text-xl">{excludedTitle}</h3>
         <ul className="mt-3 space-y-2.5">{excluded.map((x) => <li key={x} className="flex gap-2.5 text-[15px]"><span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ink text-white"><X size={12} aria-hidden /></span>{x}</li>)}</ul>
       </div>
@@ -99,7 +99,7 @@ export function CtaBand({ title, accent, text, about }: { title: string; accent?
     <section className="py-12 lg:py-16">
       <div className="wrap">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[26px] bg-ink p-7 text-white md:flex-row md:items-center md:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 glass-dark rounded-[26px] p-7 text-white md:flex-row md:items-center md:p-10">
             <div className="max-w-xl">
               <h2 className="text-[28px] leading-tight !text-white md:text-[34px]">{title} {accent && <span className="text-yellow">{accent}</span>}</h2>
               <p className="mt-2 text-white/85">{text}</p>

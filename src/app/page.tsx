@@ -32,8 +32,8 @@ export default function HomePage() {
       {/* Stats + service shortcuts, overlapping the hero */}
       <div className="wrap relative z-10 -mt-28 lg:-mt-32">
         <Reveal>
-          <div className="grid gap-4 rounded-[26px] border border-white/70 bg-white/70 p-3 shadow-lift backdrop-blur-md lg:grid-cols-[1.6fr_1fr]">
-            <ul className="grid grid-cols-2 gap-3 rounded-[20px] bg-white p-4 md:grid-cols-4">
+          <div className="grid gap-4 glass rounded-[26px] p-3 lg:grid-cols-[1.6fr_1fr]">
+            <ul className="grid grid-cols-2 gap-3 rounded-[20px] p-4 md:grid-cols-4">
               {stats.map(({ value, label, Icon }) => (
                 <li key={label} className="flex items-center gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-tint text-red"><Icon size={20} aria-hidden /></span>
@@ -41,7 +41,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <ul className="grid grid-cols-3 gap-3 rounded-[20px] bg-ink p-4 text-white">
+            <ul className="grid grid-cols-3 gap-3 glass-dark rounded-[20px] p-4 text-white">
               {([["Tours", "Worldwide", "/tours", Map], ["Visas", "Guided help", "/global-visas", Stamp], ["Activities", "Across the UAE", "/activities", Compass]] as const).map(([t, s, h, I]) => (
                 <li key={t}><Link href={h} className="flex h-full flex-col items-center justify-center gap-0.5 text-center hover:text-yellow"><I size={20} className="text-yellow" aria-hidden /><b className="font-display text-[15px] font-medium">{t}</b><span className="text-[11px] text-white/75">{s}</span></Link></li>
               ))}
@@ -52,9 +52,9 @@ export default function HomePage() {
 
       {/* Upcoming group departures, over a faded aeroplane image */}
       <section id="departures" className="relative overflow-hidden pb-14 pt-16 lg:pb-20 lg:pt-20">
-        <div className="absolute inset-x-0 top-0 h-[560px]">
+        <div className="photo-fade absolute inset-x-0 top-0 h-[560px]">
           <Photo src={media.plane} alt="" sizes="100vw" className="opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/40 to-white" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/40 to-transparent" />
         </div>
         <div className="wrap relative">
           <Reveal>
@@ -69,7 +69,7 @@ export default function HomePage() {
             {groupPackages.slice(0, 8).map((p, i) => <Reveal key={p.slug} delay={(i % 4) * 70} className={`h-full ${i >= 4 ? "max-sm:hidden" : ""}`}><PackageCard p={p} /></Reveal>)}
           </div>
           <SampleNote className="mt-4 justify-center" />
-          <ul className="mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm md:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-4 glass rounded-2xl p-5 shadow-sm md:grid-cols-4">
             {([["Friendly Groups", "Easy-going company", Users], ["Local Guides", "People who know the place", CircleUserRound], ["Real Support", "A team you can reach", Headset], ["Clear Quotes", "No surprises", BadgeCheck]] as const).map(([t, s, I]) => (
               <li key={t} className="flex items-center gap-3"><I size={24} className="shrink-0 text-red" aria-hidden /><span><b className="block font-display text-[15px] font-medium text-ink-soft">{t}</b><span className="block text-xs leading-snug">{s}</span></span></li>
             ))}
@@ -81,7 +81,7 @@ export default function HomePage() {
       <section className="pb-12">
         <div className="wrap">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[26px] border border-line bg-gradient-to-r from-paper via-white to-yellow-tint p-6 md:p-10">
+            <div className="relative overflow-hidden glass rounded-[26px] p-6 md:p-10">
               <div className="grid items-center gap-8 lg:grid-cols-[auto_1.25fr_1.5fr]">
                 <div className="mx-auto grid size-36 place-items-center rounded-full bg-ink text-center text-white shadow-lift">
                   <span><PlaneTakeoff size={30} className="mx-auto text-yellow" aria-hidden /><b className="mt-1 block font-display text-sm font-semibold uppercase tracking-wider">Sterling</b><span className="block text-[11px] text-white/80">Travel &amp; Tourism</span></span>
@@ -132,8 +132,8 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={100} className="h-full">
-              <div className="relative h-full min-h-[320px] overflow-hidden rounded-[20px] bg-ink shadow-card">
-                <div className="absolute inset-y-0 right-0 w-[58%]"><Photo src={media.coupleMap} alt="A couple reading a map together on holiday" sizes="340px" /><div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/20 to-transparent" /></div>
+              <div className="relative h-full min-h-[320px] overflow-hidden glass-dark rounded-[20px] shadow-card">
+                <div className="absolute inset-y-0 right-0 w-[58%]"><Photo src={media.coupleMap} alt="A couple reading a map together on holiday" sizes="340px" /><div className="absolute inset-0 bg-gradient-to-r from-[#08080a]/90 via-[#08080a]/25 to-transparent" /></div>
                 <div className="relative flex h-full max-w-[62%] flex-col justify-center p-6 text-white md:p-8">
                   <h2 className="text-[28px] leading-tight !text-white md:text-[34px]">Plan Your Next<br /><span className="text-yellow">Dream Holiday</span></h2>
                   <p className="mt-3 text-sm leading-relaxed text-white/85">Share what you have in mind and we'll suggest a trip that suits you.</p>
@@ -212,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* Activities */}
-      <section className="section relative bg-white">
+      <section className="section relative">
         <FlightPath className="pointer-events-none absolute left-[4%] top-10 hidden w-44 text-red/50 lg:block" />
         <div className="wrap">
           <Reveal>
@@ -233,9 +233,9 @@ export default function HomePage() {
       </section>
 
       {/* Cruises */}
-      <section className="relative overflow-hidden bg-ink py-14 text-white lg:py-20">
-        <div className="absolute inset-0 opacity-30"><Photo src={media.cruiseSunset} alt="" sizes="100vw" /></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/30" />
+      <section className="on-dark relative overflow-hidden bg-ink py-14 text-white lg:py-20">
+        <div className="absolute inset-0 opacity-70"><Photo src={media.cruiseSunset} alt="" sizes="100vw" /></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/20" />
         <div className="wrap relative">
           <Reveal>
             <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -257,23 +257,23 @@ export default function HomePage() {
       <section className="pb-6 pt-14 lg:pt-20">
         <div className="wrap">
           <Reveal>
-            <div className="grid overflow-hidden rounded-[26px] bg-ink text-white shadow-lift lg:grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)]">
+            <div className="relative grid overflow-hidden rounded-[26px] bg-ink text-white shadow-lift lg:grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)]">
+              <Photo src={media.kaaba2} alt="" sizes="(max-width: 1024px) 100vw, 1240px" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-black/35 lg:bg-gradient-to-l" />
               <div className="relative min-h-[300px] p-7 md:p-10">
-                <Photo src={media.kaaba2} alt="" sizes="(max-width: 1024px) 100vw, 520px" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25 lg:bg-gradient-to-l" />
                 <div className="relative flex h-full flex-col justify-end lg:items-end lg:text-right">
                   <p className="mb-2 flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-yellow"><Moon size={14} aria-hidden />Umrah Services</p>
                   <h2 className="text-[30px] leading-tight !text-white md:text-[36px]">A Journey of<br />Faith, Carefully<br />Arranged</h2>
                   <Link href="/umrah" className="btn btn-yellow mt-5">Umrah Packages <ArrowRight size={16} aria-hidden /></Link>
                 </div>
               </div>
-              <ul className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="relative grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   ...umrahOptions.map((o) => ({ t: o.name.replace("Umrah Package ", "Umrah "), d: o.short, h: `/umrah/${o.slug}`, I: o.slug === "by-air" ? Plane : o.slug === "by-bus" ? Route : Stamp })),
                   { t: "Ziyarah Guidance", d: "Guided visits in Makkah and Madinah.", h: "/umrah", I: Building2 },
                 ].map(({ t, d, h, I }) => (
-                  <li key={t} className="bg-ink">
-                    <Link href={h} className="group flex h-full flex-col items-center justify-center gap-2 p-5 text-center transition hover:bg-red">
+                  <li key={t} className="glass-photo rounded-2xl transition hover:bg-red">
+                    <Link href={h} className="group flex h-full flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center">
                       <span className="grid size-14 place-items-center rounded-2xl border border-white/20 text-yellow transition group-hover:border-white group-hover:text-white"><I size={24} aria-hidden /></span>
                       <b className="font-display text-[15px] font-medium">{t}</b>
                       <span className="text-[13px] leading-snug text-white/75 group-hover:text-white">{d}</span>
@@ -308,15 +308,15 @@ export default function HomePage() {
         <section className="bg-paper py-12">
           <div className="wrap">
             <Reveal>
-              <div className="grid gap-4 rounded-[26px] bg-white p-5 shadow-card md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1.2fr_1.2fr]">
-                <div className="flex flex-col justify-center">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1.2fr_1.2fr]">
+                <div className="glass flex flex-col justify-center rounded-2xl p-5">
                   <Quote size={28} className="text-yellow" fill="currentColor" aria-hidden />
                   <h2 className="mt-2 font-display text-lg font-medium uppercase tracking-wide">Travellers Love Us</h2>
                   <p className="mt-2 text-sm">We'd love to hear about your trip with us.</p>
                   <Link href="/contact" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-red-dark hover:underline">Share your story <ArrowRight size={14} aria-hidden /></Link>
                 </div>
                 {shownReviews.slice(0, 3).map((t, i) => (
-                  <figure key={i} className="rounded-2xl border border-line p-5">
+                  <figure key={i} className="glass rounded-2xl p-5">
                     <Quote size={18} className="text-yellow" fill="currentColor" aria-hidden />
                     <figcaption className="mt-1.5"><b className="block font-display text-[15px] font-medium text-ink-soft">{t.name}</b><span className="text-xs">{t.place}</span></figcaption>
                     <blockquote className="mt-2.5 text-sm leading-relaxed">{t.text}</blockquote>

@@ -16,7 +16,7 @@ export function EnquiryContent() {
         <EnquiryForm key={about ?? "general"} about={about} showTripFields title="Your Details" />
       </div>
       <aside className="space-y-4 lg:sticky lg:top-40">
-        <div className="rounded-3xl bg-ink p-6 text-white">
+        <div className="glass-dark rounded-3xl p-6 text-white">
           <h2 className="text-2xl !text-white">Prefer to <span className="text-yellow">Talk?</span></h2>
           <p className="mt-2 text-sm text-white/80">{site.office.hours}</p>
           <div className="mt-4 space-y-2.5">
@@ -25,7 +25,7 @@ export function EnquiryContent() {
             <a href={mailHref} className="btn w-full border-white/40 text-white hover:bg-white/10"><Mail size={16} aria-hidden />Email Us</a>
           </div>
         </div>
-        <p className="flex gap-2 rounded-2xl bg-white p-4 text-sm shadow-sm"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" aria-hidden />Sending this form doesn't create a booking or a payment. Prices and availability are confirmed in your written quote.</p>
+        <p className="flex gap-2 glass rounded-2xl p-4 text-sm shadow-sm"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" aria-hidden />Sending this form doesn't create a booking or a payment. Prices and availability are confirmed in your written quote.</p>
       </aside>
     </div>
   );
