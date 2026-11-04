@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/primitives";
 
 export function LegalPage({ title, sections }: { title: string; sections: { heading: string; text: string }[] }) {
   return (
-    <section className="pb-16 pt-[130px] md:pt-[152px]">
+    <section className="pb-16 pt-[150px] md:pt-[180px]">
       <div className="wrap max-w-[800px]!">
         <Breadcrumbs items={[{ label: title }]} />
         <h1 className="h1 mt-5">{title}</h1>

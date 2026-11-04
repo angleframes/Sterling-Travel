@@ -29,7 +29,7 @@ export default async function PackagePage({ params }: Props) {
   const related = packages.filter((x) => x.slug !== p.slug && x.kind === p.kind).slice(0, 4);
   return (
     <>
-      <section className="bg-paper pb-10 pt-[130px] md:pt-[148px]">
+      <section className="bg-paper pb-10 pt-[140px] md:pt-[170px]">
         <div className="wrap">
           <div className="mb-5 glass rounded-2xl px-4 py-3 shadow-sm">
             <Breadcrumbs items={[{ label: p.kind === "special" ? "Special Tours" : "Tours", href: p.kind === "special" ? "/special-tours" : "/tours" }, ...(dest ? [{ label: dest.name, href: `/destinations/${dest.slug}` }] : []), { label: p.title }]} />

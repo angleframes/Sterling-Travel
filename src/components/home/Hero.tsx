@@ -34,7 +34,7 @@ export function Hero() {
         <Photo src={media.heroDubai} alt="" priority sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/88 via-white/72 to-white/25 lg:bg-gradient-to-r lg:from-white lg:from-25% lg:via-white/80 lg:via-50% lg:to-white/5" />
       </div>
-      <div className="wrap relative grid gap-8 pb-40 pt-[136px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-10 lg:pb-52 lg:pt-[160px]">
+      <div className="wrap relative grid gap-8 pb-40 pt-[160px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-10 lg:pb-52 lg:pt-[190px]">
         <div className="max-w-[520px]">
           <p className="chip mb-5 border border-yellow bg-yellow-tint !py-1.5 uppercase tracking-wide text-ink-soft !text-[0.8rem]"><MapPin size={15} className="text-red" aria-hidden />Your UAE Travel Partner</p>
           <h1 className="font-display text-[clamp(2.3rem,4vw,3.25rem)] uppercase leading-[1.08] tracking-tight">Travel. Explore.<br />Discover</h1>

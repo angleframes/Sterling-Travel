@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Send an Enquiry", description: `Tell
 
 export default function EnquiryPage() {
   return (
-    <section className="bg-paper pb-16 pt-[130px] md:pt-[152px]">
+    <section className="bg-paper pb-16 pt-[150px] md:pt-[180px]">
       <div className="wrap">
         <Breadcrumbs items={[{ label: "Enquiry" }]} />
         <Suspense fallback={<div className="mt-6"><GridSkeleton count={4} /></div>}><EnquiryContent /></Suspense>

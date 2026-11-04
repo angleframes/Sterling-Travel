@@ -71,7 +71,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
 /** Interior page hero: photo on the right, fading to white behind the text. */
 export function PageHero({ eyebrow, title, accent, text, image, crumbs, children }: { eyebrow?: string; title: string; accent?: string; text?: string; image: string; crumbs: { label: string; href?: string }[]; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden pb-12 pt-[130px] md:pb-16 md:pt-[152px]">
+    <section className="relative overflow-hidden pb-12 pt-[150px] md:pb-16 md:pt-[180px]">
       <div className="hero-photo-mask absolute inset-y-0 right-0 w-full lg:w-[72%]">
         <Photo src={image} alt="" priority sizes="(max-width: 1024px) 100vw, 72vw" />
       </div>
@@ -175,7 +175,7 @@ export function SampleNote({ children = "Prices shown are sample figures. We con
 
 export function SubNav({ items }: { items: { label: string; href: string }[] }) {
   return (
-    <nav aria-label="On this page" className="sticky top-[62px] z-30 hidden border-y border-white/70 bg-white/70 backdrop-blur-xl md:block xl:top-[62px]">
+    <nav aria-label="On this page" className="sticky top-[132px] z-30 hidden border-y border-white/70 bg-white/70 backdrop-blur-xl md:block xl:top-[150px]">
       <ul className="wrap no-scrollbar flex gap-1 overflow-x-auto py-2">
         {items.map((i) => (
           <li key={i.href}><a href={i.href} className="flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 font-display text-sm font-medium text-ink-soft transition hover:bg-red-tint hover:text-red-dark"><ChevronsRight size={13} className="text-red" aria-hidden />{i.label}</a></li>
