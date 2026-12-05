@@ -175,7 +175,7 @@ export function SampleNote({ children = "Prices shown are sample figures. We con
 
 export function SubNav({ items }: { items: { label: string; href: string }[] }) {
   return (
-    <nav aria-label="On this page" className="sticky top-[132px] z-30 hidden border-y border-white/70 bg-white/70 backdrop-blur-xl md:block xl:top-[150px]">
+    <nav aria-label="On this page" className="sticky top-[112px] z-30 hidden border-y border-white/80 bg-[#fffaf4]/80 shadow-[0_8px_24px_rgb(60_30_10/0.06)] backdrop-blur-xl md:block">
       <ul className="wrap no-scrollbar flex gap-1 overflow-x-auto py-2">
         {items.map((i) => (
           <li key={i.href}><a href={i.href} className="flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 font-display text-sm font-medium text-ink-soft transition hover:bg-red-tint hover:text-red-dark"><ChevronsRight size={13} className="text-red" aria-hidden />{i.label}</a></li>

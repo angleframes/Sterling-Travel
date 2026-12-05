@@ -51,7 +51,7 @@ export default async function PackagePage({ params }: Props) {
                 <Link href={enquiryHref(p.title)} className="btn btn-white">Contact Us <ArrowRight size={16} aria-hidden /></Link>
               </div>
             </div>
-            <div className="lg:sticky lg:top-40"><PriceCard about={p.title} price={p.price} note="based on double occupancy" /></div>
+            <div className="lg:sticky lg:top-44"><PriceCard about={p.title} price={p.price} note="based on double occupancy" /></div>
           </div>
         </div>
       </section>

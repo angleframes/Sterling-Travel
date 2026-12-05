@@ -178,8 +178,10 @@ export function Header() {
           <span>Planning for Onam, Christmas or the summer break? <Link href="/special-tours" className="font-semibold underline underline-offset-2">See seasonal offers</Link></span>
         </p>
       </div>
-      {/* No full-width bar: logo left, floating capsule centred, contact right. */}
-      <div className="mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 xl:grid-cols-[1fr_auto_1fr]">
+      {/* No full-width bar: logo left, floating capsule centred, contact right.
+          Once you scroll, a soft frosted layer fades in behind the row so page text never shows through around the capsule. */}
+      <div aria-hidden className={`header-frost pointer-events-none absolute inset-x-0 top-full -mt-[76px] h-[92px] transition-opacity duration-300 ${scrolled ? "opacity-100" : "opacity-0"} ${darkHero ? "header-frost-dark" : ""}`} />
+      <div className="relative mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 xl:grid-cols-[1fr_auto_1fr]">
         <Link href="/" aria-label={`${site.name} home`} className="justify-self-start py-2"><HeaderLogo compact={small && y > 40} light={darkHero} /></Link>
         <DesktopNav path={path} />
         <div className="flex items-center gap-2.5 justify-self-end">
