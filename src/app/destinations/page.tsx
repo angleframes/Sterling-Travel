@@ -9,7 +9,7 @@ import { GridSkeleton } from "@/components/ui/Skeleton";
 
 export const metadata: Metadata = {
   title: "Destinations",
-  description: "Browse holiday destinations from the UAE, from nearby city breaks to long-haul adventures.",
+  description: "Browse holiday destinations from Kerala, from nearby city breaks to long-haul adventures.",
 };
 
 export default function DestinationsPage() {

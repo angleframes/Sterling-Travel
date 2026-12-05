@@ -40,73 +40,38 @@ export type TourPackage = {
   faqs?: Faq[];
 };
 
+export type VisaRegion = "Asia" | "Middle East" | "Europe" | "Schengen" | "Africa" | "Americas" | "Oceania";
+
 export type Visa = {
   slug: string;
   country: string;
   flag: string;
-  region: Region;
+  region: VisaRegion;
+  schengen?: boolean;
   category: string;
   image: string;
+  /** One line on why people go. */
+  why: string;
   summary: string;
   types: string[];
   extraDocs?: string[];
+  /** Indian citizens need no visa: the page explains entry rules instead. */
+  noVisa?: boolean;
+  /** Show a reminder to check the Government of India's travel advisory. */
+  advisory?: boolean;
 };
 
-export type UaeVisa = {
+export type Service = {
   slug: string;
   name: string;
   short: string;
   icon: string;
-  summary: string;
-  bestFor: string[];
-  points: { title: string; text: string }[];
+  image: string;
+  intro: string;
+  offers: { title: string; text: string }[];
+  steps: { title: string; text: string }[];
   faqs: Faq[];
-};
-
-export type Activity = {
-  slug: string;
-  name: string;
-  emirate: "Dubai" | "Abu Dhabi" | "Sharjah" | "Ras Al Khaimah";
-  category: "Desert Safari" | "On the Water" | "Adventure" | "Sightseeing" | "Dining";
-  duration: string;
-  price: number;
-  wasPrice?: number;
-  unit: "Person" | "Couple";
-  badge: string;
-  image: string;
-  features: [string, string, string];
-  summary: string;
-  included: string[];
-  notIncluded: string[];
-  know: string[];
-};
-
-export type Cruise = {
-  slug: string;
-  name: string;
-  region: "Arabian Gulf" | "Mediterranean" | "Northern Europe" | "Asia";
-  nights: number;
-  price: number;
-  departs: string;
-  ports: string[];
-  image: string;
-  summary: string;
-  included: string[];
-};
-
-export type UmrahOption = {
-  slug: "by-air" | "by-bus" | "visa";
-  name: string;
-  short: string;
-  mode: string;
-  image: string;
-  summary: string;
-  highlights: string[];
-  rates?: { hotel: string; quad: number; triple: number; double: number }[];
-  itinerary?: ItineraryDay[];
-  included: string[];
-  notIncluded: string[];
-  faqs: Faq[];
+  cta: { label: string; href: string };
 };
 
 export type Article = {

@@ -3,9 +3,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import { Search, SearchX } from "lucide-react";
-import type { Activity, Cruise, Destination, TourPackage, Visa } from "@/content/types";
+import type { Destination, TourPackage } from "@/content/types";
 import { FilterTabs, Reveal, SampleNote } from "@/components/ui/primitives";
-import { ActivityCard, CruiseCard, DestinationCard, PackageCard, VisaCard } from "@/components/ui/cards";
+import { DestinationCard, PackageCard } from "@/components/ui/cards";
 
 const norm = (s: string) => s.toLowerCase().trim();
 const uniq = <T,>(a: T[]) => [...new Set(a)];
@@ -106,65 +106,6 @@ export function ToursBrowser({ items }: { items: TourPackage[] }) {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((p) => <Reveal key={p.slug} className="h-full"><PackageCard p={p} /></Reveal>)}
         {!shown.length && <Empty what="packages" onReset={() => { setQ(""); setDest("All Destinations"); setLen("Any Length"); }} />}
-      </div>
-      <SampleNote className="mt-5 justify-center" />
-    </>
-  );
-}
-
-export function VisasBrowser({ items }: { items: Visa[] }) {
-  const tabs = useMemo(() => ["All Countries", ...uniq(items.map((v) => v.region))], [items]);
-  const [region, setRegion] = useUrlFilter("region", "All Countries");
-  const [q, setQ] = useState(useSearchParams().get("q") ?? "");
-  const shown = items.filter((v) => (region === "All Countries" || v.region === region) && (!q.trim() || norm(`${v.country} ${v.category}`).includes(norm(q))));
-  return (
-    <>
-      <Toolbar>
-        <SearchBox value={q} onChange={setQ} placeholder="Search country..." label="Search visa countries" />
-        <FilterTabs options={tabs} value={region} onChange={setRegion} label="Filter by region" />
-      </Toolbar>
-      <Count n={shown.length} one="country" many="countries" />
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-        {shown.map((v) => <Reveal key={v.slug} className="h-full"><VisaCard v={v} /></Reveal>)}
-        {!shown.length && <Empty what="countries" onReset={() => { setQ(""); setRegion("All Countries"); }} />}
-      </div>
-    </>
-  );
-}
-
-export function ActivitiesBrowser({ items }: { items: Activity[] }) {
-  const cats = useMemo(() => ["All Activities", ...uniq(items.map((a) => a.category))], [items]);
-  const places = useMemo(() => ["All Emirates", ...uniq(items.map((a) => a.emirate))], [items]);
-  const [cat, setCat] = useUrlFilter("category", "All Activities");
-  const [place, setPlace] = useUrlFilter("emirate", "All Emirates");
-  const [q, setQ] = useState("");
-  const shown = items.filter((a) => (cat === "All Activities" || a.category === cat) && (place === "All Emirates" || a.emirate === place) && (!q.trim() || norm(`${a.name} ${a.summary} ${a.category}`).includes(norm(q))));
-  return (
-    <>
-      <Toolbar>
-        <SearchBox value={q} onChange={setQ} placeholder="Search activities..." label="Search activities" />
-        <FilterTabs options={cats} value={cat} onChange={setCat} label="Filter by type" />
-        <FilterTabs options={places} value={place} onChange={setPlace} label="Filter by emirate" />
-      </Toolbar>
-      <Count n={shown.length} one="activity" many="activities" />
-      <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-        {shown.map((a) => <Reveal key={a.slug} className="h-full"><ActivityCard a={a} /></Reveal>)}
-        {!shown.length && <Empty what="activities" onReset={() => { setQ(""); setCat("All Activities"); setPlace("All Emirates"); }} />}
-      </div>
-      <SampleNote className="mt-5 justify-center" />
-    </>
-  );
-}
-
-export function CruisesBrowser({ items }: { items: Cruise[] }) {
-  const tabs = useMemo(() => ["All Cruises", ...uniq(items.map((c) => c.region))], [items]);
-  const [region, setRegion] = useUrlFilter("region", "All Cruises");
-  const shown = items.filter((c) => region === "All Cruises" || c.region === region);
-  return (
-    <>
-      <Toolbar><FilterTabs options={tabs} value={region} onChange={setRegion} label="Filter by region" /></Toolbar>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((c) => <Reveal key={c.slug} className="h-full"><CruiseCard c={c} /></Reveal>)}
       </div>
       <SampleNote className="mt-5 justify-center" />
     </>

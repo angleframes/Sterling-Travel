@@ -1,6 +1,6 @@
 # Sterling Travels website
 
-Marketing and enquiry website for Sterling Travel and Tourism: holidays, destinations, global and UAE visas, activities, cruises and Umrah.
+Marketing and enquiry website for Sterling Travel and Tourism, a Kerala travel agency: holidays, visas for 102 countries, flights, hotels, document attestation and travel insurance.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS. It builds to a static site and is hosted on GitHub Pages.
 
@@ -36,8 +36,10 @@ This lists whatever is still placeholder or unconfigured. In short:
 | Photos | `src/content/media.ts` |
 | Destinations | `src/content/destinations.ts` |
 | Tour and special packages | `src/content/packages.ts` |
-| Global and UAE visas | `src/content/visas.ts` |
-| Activities, cruises, Umrah, guides, testimonials | `src/content/experiences.ts` |
+| Visa countries (102 pages) | `src/content/visas.ts` (flags in `public/flags/`) |
+| Holiday hub regions, India, tour types, offers | `src/content/holidays.ts` |
+| Service pages | `src/content/services.ts` |
+| Guides, testimonials | `src/content/experiences.ts` |
 | Brand colours and fonts | `src/app/globals.css` |
 | Logo | `public/brand/sterling-logo.webp` |
 

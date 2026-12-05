@@ -5,7 +5,7 @@ import { articles } from "@/content/experiences";
 import { media } from "@/content/media";
 import { PageHero, Photo, Reveal } from "@/components/ui/primitives";
 
-export const metadata: Metadata = { title: "Travel Guides", description: "Practical tips for planning trips, visas and cruises from the UAE." };
+export const metadata: Metadata = { title: "Travel Guides", description: "Practical tips for planning holidays and visas from Kerala." };
 
 export default function BlogPage() {
   return (

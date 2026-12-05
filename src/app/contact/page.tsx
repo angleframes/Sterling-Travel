@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Contact Us", description: `Get in to
 const why = [
   { t: "Tailored Trips", d: "Plans shaped around your dates and budget.", I: Route },
   { t: "Visa Guidance", d: "Help with requirements and paperwork.", I: Stamp },
-  { t: "Local Know-How", d: "Ideas for days out across the UAE.", I: Compass },
+  { t: "Local Team", d: "A Kerala team that knows where you're flying from.", I: Compass },
   { t: "Quick Answers", d: "Ask us anything before you decide.", I: MessageCircleQuestion },
 ];
 

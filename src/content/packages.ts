@@ -6,7 +6,7 @@ import type { TourPackage } from "./types";
  * Replace them with your real products. A new entry here creates a page automatically.
  */
 export const defaultInclusions = [
-  "Return flights from the UAE, where stated in your quote",
+  "Return flights from Kochi, where stated in your quote",
   "Hotel accommodation with daily breakfast",
   "Airport transfers",
   "Sightseeing listed in the itinerary with a local guide",
@@ -218,7 +218,7 @@ export const packages: TourPackage[] = [
   {
     slug: "school-holiday-europe", title: "School Holiday Europe", destination: "Europe", destinationSlug: "italy",
     days: 7, nights: 6, price: 157999, departure: "2026-12-19", kind: "special", badge: "Family",
-    summary: "A shorter family-paced group tour timed around UAE school holidays.",
+    summary: "A shorter, family-paced group tour timed around the Christmas school holidays.",
     image: media.italy2,
     itinerary: [
       { title: "Arrive in Milan", text: "Transfer to your hotel and see the Duomo." },
@@ -231,9 +231,9 @@ export const packages: TourPackage[] = [
     ],
   },
   {
-    slug: "nordic-national-day-escape", title: "Nordic National Day Escape", destination: "Finland", destinationSlug: "",
-    days: 7, nights: 6, price: 131999, departure: "2026-11-27", kind: "special", badge: "National Day",
-    summary: "Helsinki and the Baltic capitals over the UAE National Day long weekend.",
+    slug: "nordic-christmas-escape", title: "Nordic Christmas Escape", destination: "Finland", destinationSlug: "",
+    days: 7, nights: 6, price: 131999, departure: "2026-12-22", kind: "special", badge: "Christmas",
+    summary: "Helsinki and the Baltic capitals in the snow over the Christmas break.",
     image: media.helsinki,
     itinerary: [
       { title: "Arrive in Helsinki", text: "Transfer to your hotel and see the Senate Square." },

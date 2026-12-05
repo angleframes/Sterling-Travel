@@ -8,8 +8,8 @@ import { enquiryHref } from "@/config/site";
 import { runSearch, searchIndex, type SearchItem } from "@/lib/search";
 import { Photo } from "@/components/ui/primitives";
 
-const trending = ["Dubai activities", "Europe tours", "UAE visa", "Umrah", "Cruise"];
-const recommended = ["/destinations/georgia", "/tours/istanbul-cappadocia-classic", "/global-visas/schengen-area-visa", "/activities/dubai-red-dune-safari", "/cruises/gulf-long-weekend", "/umrah/by-air"];
+const trending = ["Thailand", "Schengen", "Dubai visa", "Europe", "Bali"];
+const recommended = ["/destinations/georgia", "/tours/istanbul-cappadocia-classic", "/visa/schengen-visa", "/visa/uae-visa", "/services/flight-booking", "/destinations/maldives"];
 
 function ResultCard({ r }: { r: SearchItem }) {
   return (

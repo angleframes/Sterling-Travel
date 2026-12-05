@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Poppins } from "next/font/google";
+import { Caveat, DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 
-const outfit = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-outfit", weight: ["400", "500", "600", "700"], display: "swap" });
-const poppins = Poppins({ subsets: ["latin", "latin-ext"], variable: "--font-poppins", weight: ["400", "500", "600"], display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-jakarta", weight: ["500", "600", "700", "800"], display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-dmsans", weight: ["400", "500", "600"], display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", weight: ["700"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Holidays, Visas, Cruises & Umrah from the UAE`,
+    default: `${site.name} | Holidays & Visas from Kerala`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -26,11 +27,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#ec0f3a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} ${dmSans.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

@@ -8,22 +8,22 @@ export const site = {
   legalName: "Sterling Travel and Tourism",
   tagline: "Travel and Tourism",
   description:
-    "Sterling Travels plans holidays, visas, UAE activities, cruises and Umrah journeys for travellers in the UAE.",
+    "Sterling Travel & Tourism plans holidays, visas, flights, hotels and travel insurance for travellers from Kerala and across India.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   // PLACEHOLDERS: replace before launch. `npm run check:launch` fails until you do.
   phone: {
-    display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+971 00 000 0000",
-    tel: process.env.NEXT_PUBLIC_PHONE_TEL || "+971000000000",
+    display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91 80865 44403",
+    tel: process.env.NEXT_PUBLIC_PHONE_TEL || "+918086544403",
   },
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "971000000000",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "918086544403",
   email: process.env.NEXT_PUBLIC_EMAIL || "hello@example.com",
 
   /** Office details. Sections that use them stay hidden until they are filled in. */
   office: {
-    address: null as string | null, // e.g. "Office 000, Example Tower, Dubai, UAE"
+    address: null as string | null, // e.g. "1st Floor, Example Building, MG Road, Kochi, Kerala"
     mapsUrl: null as string | null, // a Google Maps share link
-    hours: "Mon to Sat, 9:00 AM to 6:00 PM",
+    hours: "Monday to Saturday, 9:30 am to 6:30 pm",
   },
 
   /** Social links. Leave null to hide an icon. */
@@ -62,30 +62,34 @@ export type NavLink = {
 export const nav: NavLink[] = [
   { label: "Home", href: "/", icon: "home" },
   {
-    label: "Tours",
-    href: "/tours",
+    label: "Holidays",
+    href: "/holidays",
     icon: "map",
     children: [
-      { label: "All Tour Packages", href: "/tours" },
-      { label: "Destinations", href: "/destinations" },
+      { label: "All Holidays", href: "/holidays" },
+      { label: "International", href: "/holidays#international" },
+      { label: "Domestic (India)", href: "/holidays#domestic" },
+      { label: "Group Tours", href: "/tours" },
+      { label: "Seasonal Offers", href: "/special-tours" },
     ],
   },
-  { label: "UAE Visa", href: "/uae-visas", icon: "stamp" },
-  { label: "Global Visa", href: "/global-visas", icon: "globe" },
-  { label: "Activities", href: "/activities", icon: "compass" },
-  { label: "Cruise", href: "/cruises", icon: "ship" },
+  { label: "Visa", href: "/visa", icon: "stamp" },
+  { label: "About Us", href: "/about", icon: "users" },
   {
-    label: "Umrah",
-    href: "/umrah",
-    icon: "moon",
+    label: "Services",
+    href: "/services",
+    icon: "compass",
     children: [
-      { label: "All Umrah Options", href: "/umrah" },
-      { label: "Umrah by Air", href: "/umrah/by-air" },
-      { label: "Umrah by Bus", href: "/umrah/by-bus" },
-      { label: "Umrah Visa", href: "/umrah/visa" },
+      { label: "Visa Assistance", href: "/services/visa-assistance" },
+      { label: "Holidays", href: "/services/holidays" },
+      { label: "Flight Booking", href: "/services/flight-booking" },
+      { label: "Hotel & Resort Booking", href: "/services/hotel-booking" },
+      { label: "Document Attestation", href: "/services/document-attestation" },
+      { label: "Travel Insurance", href: "/services/travel-insurance" },
     ],
   },
-  { label: "Special", href: "/special-tours", icon: "star" },
+  { label: "Contact Us", href: "/contact", icon: "headset" },
+  { label: "Blog", href: "/blog", icon: "book" },
 ];
 
 /** Reasons to book. These are claims about your business: keep only what is true. */
@@ -97,4 +101,4 @@ export const reasons = [
   { title: "Simple Enquiry Process", icon: "shield" },
 ];
 
-export const searchHints = ["Destinations", "Tours", "Visas", "Activities", "Cruises", "Umrah"];
+export const searchHints = ["Thailand", "Schengen visa", "Kashmir", "Dubai visa", "Bali honeymoon", "Europe group tour"];

@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, Globe2, HandHeart, Map, MessageCircle, Moon, Route, Ship, Stamp } from "lucide-react";
+import { ArrowRight, HandHeart, MessageCircle, Route } from "lucide-react";
+import { services as allServices } from "@/content/services";
+import { NamedIcon } from "@/components/ui/icons";
 import { media } from "@/content/media";
 import { site } from "@/config/site";
 import { CtaBand } from "@/components/detail/blocks";
 import { PageHero, Photo, Reveal, SectionHeading } from "@/components/ui/primitives";
 
-export const metadata: Metadata = { title: "About Us", description: `Learn about ${site.name} and how we help travellers in the UAE plan trips, visas and experiences.` };
+export const metadata: Metadata = { title: "About Us", description: `Learn about ${site.name} and how we help travellers from Kerala plan holidays, visas and flights.` };
 
 const values = [
   { t: "Built Around You", d: "Every plan starts with your dates, budget and travel style.", I: Route },
   { t: "Plain Talking", d: "Clear written quotes, with inclusions and exclusions spelled out.", I: MessageCircle },
-  { t: "One Point of Contact", d: "Holidays, visas and activities handled by one team.", I: HandHeart },
+  { t: "One Point of Contact", d: "Holidays, visas, flights and hotels handled by one team.", I: HandHeart },
 ];
-const services = [
-  { t: "Holiday Packages", h: "/tours", I: Map }, { t: "Global Visas", h: "/global-visas", I: Globe2 }, { t: "UAE Visas", h: "/uae-visas", I: Stamp },
-  { t: "UAE Activities", h: "/activities", I: Compass }, { t: "Cruises", h: "/cruises", I: Ship }, { t: "Umrah", h: "/umrah", I: Moon },
-];
+const services = allServices.map((s) => ({ t: s.name, h: `/services/${s.slug}`, icon: s.icon }));
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Sterling" title="Crafting Journeys" accent="That Fit You" text="Sterling Travels helps travellers in the UAE plan holidays, visas and experiences with less stress and more confidence." image={media.laptop} crumbs={[{ label: "About Us" }]}>
+      <PageHero eyebrow="About Sterling" title="Crafting Journeys" accent="That Fit You" text="Sterling Travel & Tourism helps travellers from Kerala and across India plan holidays, visas and flights with less stress and more confidence." image={media.laptop} crumbs={[{ label: "About Us" }]}>
         <Link href="/contact" className="btn btn-primary">Talk to Our Team <ArrowRight size={16} aria-hidden /></Link>
       </PageHero>
       <section className="section !pt-8">
@@ -32,7 +31,7 @@ export default function AboutPage() {
             <h2 className="h2">Where Passion <span className="accent">Meets Planning</span></h2>
             {/* Replace this with your real company story. */}
             <p className="mt-4 text-[17px] leading-relaxed">Great trips start long before the airport. We take on the details that eat up your time, comparing routes and hotels, explaining visa steps and answering questions, so that you can look forward to the journey itself.</p>
-            <p className="mt-3 leading-relaxed">Whether it's a long weekend in the Caucasus, a family holiday in Asia or an Umrah journey, we aim to give you honest advice and a plan that fits.</p>
+            <p className="mt-3 leading-relaxed">Whether it's a weekend in Munnar, a family holiday in Singapore, a Schengen visa or an Umrah journey, we aim to give you honest advice and a plan that fits.</p>
           </Reveal>
         </div>
       </section>
@@ -46,7 +45,7 @@ export default function AboutPage() {
         <div className="wrap">
           <SectionHeading center title="Services for" accent="Every Traveller" />
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-            {services.map(({ t, h, I }) => <li key={h}><Link href={h} className="card lift group flex h-full flex-col items-center gap-3 p-5 text-center font-display font-medium text-ink-soft hover:text-red-dark"><span className="grid size-12 place-items-center rounded-full bg-red-tint text-red transition group-hover:bg-red group-hover:text-white"><I size={22} aria-hidden /></span>{t}</Link></li>)}
+            {services.map(({ t, h, icon }) => <li key={h}><Link href={h} className="card lift group flex h-full flex-col items-center gap-3 p-5 text-center font-display font-medium text-ink-soft hover:text-red-dark"><span className="grid size-12 place-items-center rounded-full bg-red-tint text-red transition group-hover:bg-red group-hover:text-white"><NamedIcon name={icon} size={22} /></span>{t}</Link></li>)}
           </ul>
         </div>
       </section>

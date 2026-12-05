@@ -60,6 +60,18 @@ export const media = {
   toronto: u("1517935706615-2717063c2225"),
   helsinki: u("1538332576228-eb5b4c4de6f5"),
 
+  // India
+  kerala: u("1593693411515-c20261bcad6e"),
+  kerala2: u("1602216056096-3b40cc0c9944"),
+  kashmir: u("1595815771614-ade9d652a65d"),
+  kashmir2: u("1598091383021-15ddea10925d"),
+  ladakh: u("1581793745862-99fde7fa73d2"),
+  rajasthan: u("1477587458883-47145ed94245"),
+  rajasthan2: u("1599661046289-e31897846e41"),
+  andaman: u("1586500036706-41963de24d8b"),
+  himachal: u("1609920658906-8223bd289001"),
+  uttarakhand: u("1626621341517-bbf3d9990a23"),
+
   // Activities
   safariSuv: u("1506645728556-ac574e628eca"),
   safariDune: u("1624062999726-083e5268525d"),

@@ -16,7 +16,7 @@ export const generateStaticParams = () => destinations.map((d) => ({ slug: d.slu
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = destinationBySlug((await params).slug);
   if (!d) return {};
-  return { title: `${d.name} Tour Packages from the UAE`, description: d.overview, openGraph: { images: [d.image] } };
+  return { title: `${d.name} Tour Packages from Kerala`, description: d.overview, openGraph: { images: [d.image] } };
 }
 
 export default async function DestinationPage({ params }: Props) {
@@ -27,7 +27,7 @@ export default async function DestinationPage({ params }: Props) {
   const facts = [
     { title: "Best Time to Visit", text: d.bestTime, Icon: CalendarDays },
     { title: "Where to Stay", text: d.stay, Icon: Hotel },
-    { title: "Flight from the UAE", text: `${d.flightTime} from Dubai, non-stop where available.`, Icon: Plane },
+    { title: "Flight from Kerala", text: `${d.flightTime}.`, Icon: Plane },
   ];
   return (
     <>

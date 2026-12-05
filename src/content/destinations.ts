@@ -1,7 +1,7 @@
 import { media } from "./media";
 import type { Destination } from "./types";
 
-/** Sample destination guides. Edit freely. Flight times are rough non-stop figures from Dubai. */
+/** Sample destination guides. Edit freely. Flight times are rough figures from Kochi and vary by airline and connection. */
 export const destinations: Destination[] = [
   {
     slug: "georgia",
@@ -10,7 +10,7 @@ export const destinations: Destination[] = [
     tagline: "Old stone towns, wine country and big Caucasus views.",
     overview:
       "Georgia packs a lot into a short trip. Spend your mornings in Tbilisi's sulphur-bath quarter, then head north on the Military Highway towards snow peaks and hilltop churches.",
-    flightTime: "About 3.5 hours",
+    flightTime: "8 to 10 hours from Kochi, with one stop",
     bestTime: "May to October for mountain roads and vineyards. December to March for snow at Gudauri.",
     stay: "Old Tbilisi for walkable evenings, Gudauri for the mountains, Batumi for the Black Sea coast.",
     image: media.georgia,
@@ -29,7 +29,7 @@ export const destinations: Destination[] = [
     tagline: "A Caspian capital where medieval walls meet glass towers.",
     overview:
       "Baku is an easy, short-haul city break. Wander the walled Icherisheher, ride up to the Flame Towers at dusk, and take a day out to the mud volcanoes and rock carvings of Gobustan.",
-    flightTime: "About 3 hours",
+    flightTime: "7 to 9 hours from Kochi, with one stop",
     bestTime: "April to June and September to October, when the city is warm but not hot.",
     stay: "Near the Old City or Baku Boulevard to walk to most sights.",
     image: media.azerbaijan,
@@ -48,7 +48,7 @@ export const destinations: Destination[] = [
     tagline: "Bazaars on the Bosphorus and balloons over Cappadocia.",
     overview:
       "Pair the great mosques and ferries of Istanbul with the fairy chimneys of Cappadocia. Add the Aegean coast if you have the time.",
-    flightTime: "About 5 hours to Istanbul",
+    flightTime: "9 to 11 hours to Istanbul, with one stop",
     bestTime: "April to June and September to November. Balloon flights depend on the weather all year.",
     stay: "Sultanahmet or Karakoy in Istanbul, a cave hotel in Goreme.",
     image: media.turkey,
@@ -67,7 +67,7 @@ export const destinations: Destination[] = [
     tagline: "Island hopping, night markets and easy beach time.",
     overview:
       "Thailand suits almost every traveller. Combine the temples and food of Bangkok with the limestone bays around Phuket and Krabi.",
-    flightTime: "About 6 hours to Bangkok or Phuket",
+    flightTime: "About 4 hours to Bangkok",
     bestTime: "November to April is the dry season on the Andaman coast.",
     stay: "Patong or Kata in Phuket, the riverside or Sukhumvit in Bangkok.",
     image: media.thailand,
@@ -86,7 +86,7 @@ export const destinations: Destination[] = [
     tagline: "Scenic trains, glacier lakes and storybook villages.",
     overview:
       "Switzerland is made for slow travel. Base yourself in Interlaken or Lucerne and let the rail network carry you up to viewpoints above the clouds.",
-    flightTime: "About 6.5 hours to Zurich",
+    flightTime: "11 to 13 hours to Zurich, with one stop",
     bestTime: "June to September for hiking, December to March for snow.",
     stay: "Interlaken for the Jungfrau region, Lucerne for lakes, Zermatt for the Matterhorn.",
     image: media.switzerland,
@@ -105,7 +105,7 @@ export const destinations: Destination[] = [
     tagline: "Neon cities, quiet shrines and seasonal colour.",
     overview:
       "A first trip usually links Tokyo, Hakone and Kyoto by bullet train. Time it for spring blossom or autumn leaves if you can.",
-    flightTime: "About 10 hours to Tokyo",
+    flightTime: "10 to 12 hours to Tokyo, with one stop",
     bestTime: "Late March to May and October to November.",
     stay: "Shinjuku or Ginza in Tokyo, near Gion or the station in Kyoto.",
     image: media.japan,
@@ -124,7 +124,7 @@ export const destinations: Destination[] = [
     tagline: "A clean, compact city built for families.",
     overview:
       "Singapore is simple to navigate and full of big attractions. Mix garden domes and theme parks with hawker centres and historic neighbourhoods.",
-    flightTime: "About 7.5 hours",
+    flightTime: "About 4 hours from Kochi",
     bestTime: "Year-round. February to April tends to be a little drier.",
     stay: "Marina Bay for the views, Orchard Road for shopping, Sentosa for family time.",
     image: media.singapore,
@@ -143,7 +143,7 @@ export const destinations: Destination[] = [
     tagline: "Rice terraces, sea temples and slow mornings.",
     overview:
       "Bali balances culture and rest. Split your stay between the green hills of Ubud and a beach base in Seminyak or Nusa Dua.",
-    flightTime: "About 9.5 hours",
+    flightTime: "7 to 9 hours, with one stop",
     bestTime: "April to October is the drier season.",
     stay: "Ubud for culture, Seminyak for dining, Nusa Dua for calm family beaches.",
     image: media.bali,
@@ -162,7 +162,7 @@ export const destinations: Destination[] = [
     tagline: "Limestone bays, lantern towns and brilliant street food.",
     overview:
       "Vietnam rewards a north-to-south trip. Start in Hanoi, spend a night on Ha Long Bay, then continue to lantern-lit Hoi An.",
-    flightTime: "About 6.5 hours to Hanoi",
+    flightTime: "6 to 8 hours, with one stop",
     bestTime: "February to April and August to October are comfortable across most of the country.",
     stay: "The Old Quarter in Hanoi, a cruise cabin on Ha Long Bay, the riverside in Hoi An.",
     image: media.vietnam,
@@ -181,7 +181,7 @@ export const destinations: Destination[] = [
     tagline: "Himalayan sunrises and ancient temple squares.",
     overview:
       "Nepal is closer than most travellers expect. Pair Kathmandu's old royal squares with the lakeside town of Pokhara and its mountain views.",
-    flightTime: "About 4.5 hours",
+    flightTime: "4 to 6 hours to Kathmandu, with one stop",
     bestTime: "October to November and March to April for clear mountain views.",
     stay: "Thamel in Kathmandu, Lakeside in Pokhara.",
     image: media.nepal,
@@ -200,7 +200,7 @@ export const destinations: Destination[] = [
     tagline: "City towers, tropical islands and cool highlands.",
     overview:
       "Combine the skyline of Kuala Lumpur with the beaches of Langkawi. It is an easy, halal-friendly choice for families.",
-    flightTime: "About 7 hours to Kuala Lumpur",
+    flightTime: "About 4 hours to Kuala Lumpur",
     bestTime: "December to March for Langkawi and the west coast.",
     stay: "KLCC or Bukit Bintang in Kuala Lumpur, Pantai Cenang in Langkawi.",
     image: media.malaysia,
@@ -219,7 +219,7 @@ export const destinations: Destination[] = [
     tagline: "Canals, ruins and classic multi-country routes.",
     overview:
       "Italy is a natural starting point for a first European tour. Link Rome, Florence and Venice by fast train, or add Switzerland and France.",
-    flightTime: "About 6.5 hours to Rome or Milan",
+    flightTime: "11 to 13 hours to Rome or Milan, with one stop",
     bestTime: "April to June and September to October.",
     stay: "Near Termini or the historic centre in Rome, close to the Grand Canal in Venice.",
     image: media.italy,
@@ -238,7 +238,7 @@ export const destinations: Destination[] = [
     tagline: "Pharaohs, the Nile and Red Sea reefs.",
     overview:
       "See the pyramids from Cairo, then fly south to Luxor and Aswan for temples and a river cruise. Finish with a few days by the Red Sea.",
-    flightTime: "About 4 hours to Cairo",
+    flightTime: "8 to 10 hours to Cairo, with one stop",
     bestTime: "October to April, when temperatures are pleasant.",
     stay: "Giza for pyramid views, the Corniche in Luxor, Sharm El Sheikh or Hurghada by the sea.",
     image: media.egypt,
@@ -256,8 +256,8 @@ export const destinations: Destination[] = [
     region: "Asia",
     tagline: "Overwater villas and impossibly clear lagoons.",
     overview:
-      "The Maldives is a short flight from the UAE and an ideal honeymoon or reset. Resorts each occupy their own island, reached by speedboat or seaplane.",
-    flightTime: "About 4.5 hours",
+      "The Maldives is a short hop from Kochi and an ideal honeymoon or reset. Resorts each occupy their own island, reached by speedboat or seaplane.",
+    flightTime: "About 1.5 hours from Kochi",
     bestTime: "November to April is the driest period.",
     stay: "Pick by transfer type and meal plan. We compare resorts for you on request.",
     image: media.maldives,
@@ -276,7 +276,7 @@ export const destinations: Destination[] = [
     tagline: "Iconic skylines and classic East Coast routes.",
     overview:
       "A first USA trip often covers New York, Washington DC and Niagara Falls. Long-haul flights make a week or more worthwhile.",
-    flightTime: "About 14 hours to New York",
+    flightTime: "20 hours or more to New York, with one stop",
     bestTime: "April to June and September to October.",
     stay: "Midtown Manhattan for easy sightseeing.",
     image: media.usa,
@@ -295,7 +295,7 @@ export const destinations: Destination[] = [
     tagline: "Harbour cities, reefs and wide open coast.",
     overview:
       "Australia is a bucket-list trip. Combine Sydney's harbour with Melbourne's laneways or the Great Barrier Reef from Cairns.",
-    flightTime: "About 14 hours to Sydney",
+    flightTime: "13 to 16 hours to Sydney, with one stop",
     bestTime: "September to November and March to May.",
     stay: "Circular Quay or Darling Harbour in Sydney.",
     image: media.australia,

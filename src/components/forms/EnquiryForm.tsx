@@ -75,8 +75,8 @@ export function EnquiryForm({
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field id="name" label="Full name *" error={errors.name} cls={labelCls}><input id="name" name="name" autoComplete="name" className="input" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} placeholder="Your name" /></Field>
         <Field id="email" label="Email *" error={errors.email} cls={labelCls}><input id="email" name="email" type="email" autoComplete="email" className="input" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} placeholder="you@example.com" /></Field>
-        <Field id="phone" label="Phone or WhatsApp" error={errors.phone} cls={labelCls}><input id="phone" name="phone" type="tel" autoComplete="tel" className="input" value={v.phone} onChange={set("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} placeholder="+971 ..." /></Field>
-        <Field id="subject" label="What is this about?" cls={labelCls}><input id="subject" name="subject" className="input" value={v.subject} onChange={set("subject")} placeholder="Holiday, visa, cruise, Umrah..." /></Field>
+        <Field id="phone" label="Phone or WhatsApp" error={errors.phone} cls={labelCls}><input id="phone" name="phone" type="tel" autoComplete="tel" className="input" value={v.phone} onChange={set("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} placeholder="+91 ..." /></Field>
+        <Field id="subject" label="What is this about?" cls={labelCls}><input id="subject" name="subject" className="input" value={v.subject} onChange={set("subject")} placeholder="Holiday, visa, flights, hotel..." /></Field>
         {showTripFields && (
           <>
             <Field id="travelDate" label="Preferred travel date" cls={labelCls}><input id="travelDate" name="travelDate" type="date" className="input" value={v.travelDate} onChange={set("travelDate")} /></Field>

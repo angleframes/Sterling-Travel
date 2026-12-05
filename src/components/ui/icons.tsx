@@ -1,10 +1,11 @@
 import {
-  Calendar, Compass, Globe, Headset, Home, Map, Moon, Plane, Receipt, RefreshCw, Repeat, Route, Shield, Ship, Stamp, Star, type LucideIcon,
+  BedDouble, BookOpen, Calendar, Compass, FileCheck2, Globe, Headset, Home, Map, Moon, Plane, Receipt, RefreshCw, Repeat, Route, Shield, ShieldPlus, Ship, Stamp, Star, Users, type LucideIcon,
 } from "lucide-react";
 
 const map: Record<string, LucideIcon> = {
   home: Home, map: Map, stamp: Stamp, globe: Globe, compass: Compass, ship: Ship, moon: Moon, star: Star,
   receipt: Receipt, route: Route, headset: Headset, shield: Shield, plane: Plane, repeat: Repeat, refresh: RefreshCw, calendar: Calendar,
+  users: Users, book: BookOpen, hotel: BedDouble, attest: FileCheck2, insurance: ShieldPlus,
 };
 
 export function NamedIcon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {

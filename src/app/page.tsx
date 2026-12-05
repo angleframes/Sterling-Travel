@@ -1,333 +1,258 @@
 import Link from "next/link";
-import {
-  ArrowRight, BadgeCheck, Building2, Check, CircleUserRound, Compass, Globe2, HandHeart, Headset, Map, MapPin, MessageCircleHeart, Moon, Plane, PlaneTakeoff, Plus, Quote, Route, ShieldCheck, Ship, Stamp, Star, Sticker, Ticket, Users,
-} from "lucide-react";
-import { reasons, site } from "@/config/site";
-import { activities, cruises, testimonials, umrahOptions } from "@/content/experiences";
-import { destinationBySlug, destinations, featuredDestinationSlugs } from "@/content/destinations";
+import { ArrowRight, BadgeCheck, Clock, FileCheck2, Headset, Mail, MapPin, MessageCircle, Phone, Quote, ShieldCheck, Stamp, Users } from "lucide-react";
+import { enquiryHref, mailHref, site, telHref, whatsappHref } from "@/config/site";
+import { testimonials } from "@/content/experiences";
+import { destinationBySlug } from "@/content/destinations";
+import { domesticFeatured, tourTypes } from "@/content/holidays";
 import { media } from "@/content/media";
-import { groupPackages, packages, specialPackages } from "@/content/packages";
-import { featuredVisaSlugs, uaeVisas, visaBySlug, visas } from "@/content/visas";
-import { Hero } from "@/components/home/Hero";
-import { ActivityCard, CruiseCard, DestinationCard, PackageCard, SpecialCard, VisaCard } from "@/components/ui/cards";
-import { FlightPath, NamedIcon } from "@/components/ui/icons";
-import { Carousel, Photo, Reveal, SampleNote, SectionHeading } from "@/components/ui/primitives";
+import { groupPackages } from "@/content/packages";
+import { popularVisas, visaProcess, visas } from "@/content/visas";
+import { HomeHero } from "@/components/home/HomeHero";
+import { PackageCard, VisaCard } from "@/components/ui/cards";
+import { Accordion, Carousel, Photo, Reveal, SampleNote } from "@/components/ui/primitives";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
-const stats = [
-  { value: destinations.length, label: "Destinations", Icon: Globe2 },
-  { value: packages.length, label: "Tour Packages", Icon: Map },
-  { value: visas.length, label: "Visa Countries", Icon: Stamp },
-  { value: activities.length, label: "UAE Activities", Icon: Ticket },
+const trending = ["switzerland", "japan", "bali", "turkey", "georgia", "maldives", "vietnam", "thailand"];
+
+const homeFaqs = [
+  { q: "Where is Sterling Travel & Tourism based?", a: "We're a Kerala-based team. Most of our planning happens over WhatsApp, phone and email, so you can book from anywhere in India." },
+  { q: "Can you change a package to suit us?", a: "Yes. Every package is a starting point. Tell us your dates, budget and pace and we'll adjust the hotels, route and activities." },
+  { q: "Do you help with visas for holidays you book with us?", a: "Yes. We can add visa assistance to any international holiday, or help with a visa on its own." },
+  { q: "How do I pay?", a: "Your written quote shows the price, deposit and balance date. We confirm everything before you pay anything." },
+  { q: "Can you guarantee a visa?", a: "No one honestly can. Only the embassy or immigration authority decides. We make sure your application is complete and well prepared." },
 ];
 
+function Heading({ eyebrow, title, accent, center, text }: { eyebrow: string; title: string; accent?: string; center?: boolean; text?: string }) {
+  return (
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      <p className={`eyebrow mb-2 ${center ? "eyebrow-center justify-center" : ""}`}>{eyebrow}</p>
+      <h2 className="h2">{title} {accent && <span className="text-red">{accent}</span>}</h2>
+      {text && <p className="mt-3 leading-relaxed">{text}</p>}
+    </div>
+  );
+}
+
 export default function HomePage() {
-  const featured = featuredDestinationSlugs.map(destinationBySlug).filter((d) => d !== undefined);
-  const flagVisas = featuredVisaSlugs.map(visaBySlug).filter((v) => v !== undefined);
+  const trendingDest = trending.map(destinationBySlug).filter((d) => d !== undefined);
   const shownReviews = testimonials.filter((t) => site.showSampleNotices || !t.sample);
 
   return (
     <>
-      <Hero />
+      <HomeHero />
 
-      {/* Stats + service shortcuts, overlapping the hero */}
-      <div className="wrap relative z-10 -mt-28 lg:-mt-32">
-        <Reveal>
-          <div className="grid gap-4 glass rounded-[26px] p-3 lg:grid-cols-[1.6fr_1fr]">
-            <ul className="grid grid-cols-2 gap-3 rounded-[20px] p-4 md:grid-cols-4">
-              {stats.map(({ value, label, Icon }) => (
-                <li key={label} className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-tint text-red"><Icon size={20} aria-hidden /></span>
-                  <span><b className="block font-display text-xl font-semibold leading-tight text-ink">{value}</b><span className="block text-xs leading-tight">{label}</span></span>
-                </li>
-              ))}
-            </ul>
-            <ul className="grid grid-cols-3 gap-3 glass-dark rounded-[20px] p-4 text-white">
-              {([["Tours", "Worldwide", "/tours", Map], ["Visas", "Guided help", "/global-visas", Stamp], ["Activities", "Across the UAE", "/activities", Compass]] as const).map(([t, s, h, I]) => (
-                <li key={t}><Link href={h} className="flex h-full flex-col items-center justify-center gap-0.5 text-center hover:text-yellow"><I size={20} className="text-yellow" aria-hidden /><b className="font-display text-[15px] font-medium">{t}</b><span className="text-[11px] text-white/75">{s}</span></Link></li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
+      {/* Trust strip: only claims that are true for any honest agency */}
+      <section className="border-y border-[#f0e6da] bg-white">
+        <ul className="wrap grid gap-5 py-6 sm:grid-cols-3">
+          {([[BadgeCheck, "Written quotes", "Every price confirmed before you pay"], [Stamp, `${visas.length} visa countries`, "Checklists made for Indian passports"], [Headset, "Real people", "Call or WhatsApp, Monday to Saturday"]] as const).map(([I, t, s]) => (
+            <li key={t} className="flex items-center justify-center gap-3 sm:justify-start lg:justify-center">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-cream text-red"><I size={21} aria-hidden /></span>
+              <span><b className="block font-display text-[15px] text-ink">{t}</b><span className="text-[13px]">{s}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* Upcoming group departures, over a faded aeroplane image */}
-      <section id="departures" className="relative overflow-hidden pb-14 pt-16 lg:pb-20 lg:pt-20">
-        <div className="photo-fade absolute inset-x-0 top-0 h-[560px]">
-          <Photo src={media.plane} alt="" sizes="100vw" className="opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/40 to-transparent" />
-        </div>
-        <div className="wrap relative">
+      {/* 1. Holidays */}
+      <section id="holidays" className="section">
+        <div className="wrap">
           <Reveal>
-            <SectionHeading
-              eyebrow="Featured Group Departures"
-              title="Upcoming Group Tours"
-              text="Travel with good company on routes we've thought through. Great places, simple logistics and plenty of room to enjoy them."
-              action={<Link href="/tours" className="btn btn-white">View All Packages <ArrowRight size={16} aria-hidden /></Link>}
-            />
+            <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <Heading eyebrow="Holidays abroad" title="Trips travellers" accent="keep asking about" />
+              <Link href="/holidays" className="btn btn-outline shrink-0">All holidays <ArrowRight size={16} aria-hidden /></Link>
+            </div>
           </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {groupPackages.slice(0, 8).map((p, i) => <Reveal key={p.slug} delay={(i % 4) * 70} className={`h-full ${i >= 4 ? "max-sm:hidden" : ""}`}><PackageCard p={p} /></Reveal>)}
-          </div>
-          <SampleNote className="mt-4 justify-center" />
-          <ul className="mt-8 grid grid-cols-2 gap-4 glass rounded-2xl p-5 shadow-sm md:grid-cols-4">
-            {([["Friendly Groups", "Easy-going company", Users], ["Local Guides", "People who know the place", CircleUserRound], ["Real Support", "A team you can reach", Headset], ["Clear Quotes", "No surprises", BadgeCheck]] as const).map(([t, s, I]) => (
-              <li key={t} className="flex items-center gap-3"><I size={24} className="shrink-0 text-red" aria-hidden /><span><b className="block font-display text-[15px] font-medium text-ink-soft">{t}</b><span className="block text-xs leading-snug">{s}</span></span></li>
+          <Carousel label="trending holidays" itemClass="w-[70%] sm:w-[40%] md:w-[30%] lg:w-[calc(25%-15px)]">
+            {trendingDest.map((d) => (
+              <article key={d.slug} className="zoom group relative h-[400px] overflow-hidden rounded-[22px] shadow-card">
+                <Photo src={d.image} alt={d.name} sizes="(max-width: 640px) 70vw, 300px" />
+                <div className="glass-photo absolute inset-x-0 bottom-0 p-4 pt-24">
+                  <p className="flex items-center gap-1 text-xs text-white/85"><MapPin size={12} aria-hidden />{d.region}</p>
+                  <h3 className="mt-0.5 text-[21px] !text-white">{d.name}</h3>
+                  <p className="mt-1 line-clamp-2 text-[13px] text-white/85">{d.tagline}</p>
+                  <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+                    <Link href={enquiryHref(`${d.name} holiday`)} className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-white/70 text-[13px] font-semibold text-white transition hover:bg-white hover:text-ink"><Phone size={13} aria-hidden />Get a callback</Link>
+                    <Link href={`/destinations/${d.slug}`} aria-label={`Read the ${d.name} guide`} className="grid size-10 place-items-center rounded-xl bg-white text-ink transition hover:bg-yellow"><ArrowRight size={16} aria-hidden /></Link>
+                  </div>
+                </div>
+              </article>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Company introduction */}
-      <section className="pb-12">
-        <div className="wrap">
-          <Reveal>
-            <div className="relative overflow-hidden glass rounded-[26px] p-6 md:p-10">
-              <div className="grid items-center gap-8 lg:grid-cols-[auto_1.25fr_1.5fr]">
-                <div className="mx-auto grid size-36 place-items-center rounded-full bg-ink text-center text-white shadow-lift">
-                  <span><PlaneTakeoff size={30} className="mx-auto text-yellow" aria-hidden /><b className="mt-1 block font-display text-sm font-semibold uppercase tracking-wider">Sterling</b><span className="block text-[11px] text-white/80">Travel &amp; Tourism</span></span>
-                </div>
-                <div>
-                  <p className="eyebrow mb-2">About Sterling Travels</p>
-                  <h2 className="text-3xl leading-tight md:text-[34px]">Journeys Planned <span className="accent">Around You</span></h2>
-                  <p className="mt-3 text-[15px] leading-relaxed">We help travellers in the UAE get away with less hassle. Tell us where you'd like to go and we'll put together the flights, stays, visas and experiences that fit your dates and budget.</p>
-                  <Link href="/about" className="mt-4 inline-flex items-center gap-1 font-display font-semibold text-red-dark hover:underline">Learn more about us <ArrowRight size={16} aria-hidden /></Link>
-                </div>
-                <ul className="grid grid-cols-2 gap-5 border-line lg:border-l lg:pl-8">
-                  {([["One Team", "For every trip", HandHeart], ["Tailored", "To your plans", Route], ["Honest", "Written quotes", ShieldCheck], ["Helpful", "Before you fly", MessageCircleHeart]] as const).map(([t, s, I]) => (
-                    <li key={t} className="text-center"><span className="mx-auto grid size-12 place-items-center rounded-full border border-yellow text-red"><I size={20} aria-hidden /></span><b className="mt-2 block font-display text-lg font-medium text-ink">{t}</b><span className="text-[13px]">{s}</span></li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Top destinations */}
-      <section className="bg-paper pb-14 pt-14 lg:pb-20">
-        <div className="wrap">
-          <Reveal>
-            <div className="mb-9 flex flex-col items-center gap-4 text-center md:relative">
-              <div>
-                <p className="eyebrow mb-2">Explore the World</p>
-                <h2 className="h2">Top Destinations <span className="accent">from the UAE</span></h2>
-              </div>
-              <Link href="/destinations" className="btn btn-primary md:absolute md:bottom-0 md:right-0">View All <ArrowRight size={16} aria-hidden /></Link>
-            </div>
-          </Reveal>
-          <Carousel label="destinations" itemClass="w-[72%] sm:w-[40%] md:w-[31%] lg:w-[calc(20%-16px)]">
-            {featured.map((d) => <DestinationCard key={d.slug} d={d} tall />)}
           </Carousel>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-            <Reveal className="h-full">
-              <div className="card flex h-full flex-col p-6 md:p-8">
-                <h2 className="flex items-center gap-3 text-2xl md:text-[28px]"><span className="grid size-10 place-items-center rounded-xl bg-yellow-tint text-red"><Star size={20} aria-hidden /></span>Why Book with <span className="accent -ml-1.5">Sterling?</span></h2>
-                <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5">
-                  {reasons.map((r) => (
-                    <li key={r.title} className="text-center text-[13px] font-medium leading-tight text-ink-soft"><span className="mx-auto mb-2 grid size-12 place-items-center rounded-full border border-line bg-red-tint text-red"><NamedIcon name={r.icon} size={20} /></span>{r.title}</li>
-                  ))}
-                </ul>
-                <Link href="/enquiry" className="mt-auto flex items-center justify-center gap-2 rounded-full bg-red px-5 py-3.5 text-center text-sm font-medium text-white transition hover:bg-red-dark max-lg:mt-6 lg:mt-7"><Check size={18} aria-hidden />Start with a free, no-obligation enquiry</Link>
-              </div>
-            </Reveal>
-            <Reveal delay={100} className="h-full">
-              <div className="relative h-full min-h-[320px] overflow-hidden glass-dark rounded-[20px] shadow-card">
-                <div className="absolute inset-y-0 right-0 w-[58%]"><Photo src={media.coupleMap} alt="A couple reading a map together on holiday" sizes="340px" /><div className="absolute inset-0 bg-gradient-to-r from-[#08080a]/90 via-[#08080a]/25 to-transparent" /></div>
-                <div className="relative flex h-full max-w-[62%] flex-col justify-center p-6 text-white md:p-8">
-                  <h2 className="text-[28px] leading-tight !text-white md:text-[34px]">Plan Your Next<br /><span className="text-yellow">Dream Holiday</span></h2>
-                  <p className="mt-3 text-sm leading-relaxed text-white/85">Share what you have in mind and we'll suggest a trip that suits you.</p>
-                  <Link href="/enquiry" className="btn btn-white mt-5 self-start">Get in Touch <ArrowRight size={16} className="text-red" aria-hidden /></Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          <ul className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
-            {([["Direct Contact", "Call, WhatsApp or email", Headset], ["Written Quotes", "Before you pay", BadgeCheck], ["Secure Website", "Your details over HTTPS", ShieldCheck], ["Seasonal Offers", "Ask us what's on", Sticker]] as const).map(([t, s, I]) => (
-              <li key={t} className="flex items-center gap-3"><span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-red shadow-sm"><I size={19} aria-hidden /></span><span><b className="block font-display text-[15px] font-medium text-ink-soft">{t}</b><span className="block text-xs leading-snug">{s}</span></span></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* UAE visa band */}
-      <section className="relative overflow-hidden">
-        <Photo src={media.burjAlArab} alt="" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/85 to-white/40 lg:bg-gradient-to-r lg:from-white lg:from-20% lg:via-white/60 lg:via-45% lg:to-white/0" />
-        <div className="wrap relative grid gap-8 py-14 lg:grid-cols-[360px_1fr] lg:items-center lg:py-20">
+          {/* India bento */}
           <Reveal>
-            <p className="eyebrow mb-2">UAE Visa Services</p>
-            <h2 className="h2 !leading-tight">Simple &amp; Guided<br /><span className="accent">UAE Visa Services</span></h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">Practical help with your visa options for a visit, stopover or extended stay in the UAE.</p>
-            <ul className="mt-5 space-y-2.5">
-              {uaeVisas.map((v) => <li key={v.slug} className="flex items-center gap-2.5 font-medium text-ink-soft"><span className="grid size-5 place-items-center rounded-full bg-red text-white"><Check size={12} aria-hidden /></span>{v.name}</li>)}
-            </ul>
-            <Link href="/uae-visas" className="btn btn-primary mt-6">Explore UAE Visas <ArrowRight size={16} aria-hidden /></Link>
+            <div className="mt-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <Heading eyebrow="Holidays in India" title="Start close to home," accent="go somewhere new" />
+              <Link href="/holidays#domestic" className="btn btn-outline shrink-0">India holidays <ArrowRight size={16} aria-hidden /></Link>
+            </div>
           </Reveal>
-          <div className="grid gap-5 sm:grid-cols-3 sm:pt-10 lg:pl-6">
-            {uaeVisas.slice(0, 3).map((v, i) => (
-              <Reveal key={v.slug} delay={i * 90}>
-                <Link href={`/uae-visas/${v.slug}`} className="card lift group relative mt-8 flex flex-col items-center px-5 pb-6 pt-14 text-center">
-                  <span className="absolute -top-8 grid size-[72px] place-items-center rounded-full border-4 border-white bg-red-tint text-red shadow-card transition group-hover:bg-red group-hover:text-white"><NamedIcon name={v.icon} size={26} /></span>
-                  <h3 className="text-[19px]">{v.name}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed">{v.short}</p>
-                  <span className="mt-4 grid size-10 place-items-center rounded-full bg-ink text-white transition group-hover:bg-red"><ArrowRight size={16} aria-hidden /></span>
+          <div className="mt-8 grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[200px] md:grid-cols-4 md:gap-4">
+            {domesticFeatured.map((d, i) => (
+              <Reveal key={d.name} delay={i * 60} className={`${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:col-span-2" : i === 5 ? "col-span-2 md:col-span-1" : ""}`}>
+                <Link href={d.href} className="zoom group relative block size-full overflow-hidden rounded-[20px]">
+                  <Photo src={d.image} alt={d.name} sizes="(max-width: 768px) 50vw, 25vw" />
+                  <div className="glass-photo absolute inset-x-0 bottom-0 p-4 pt-14">
+                    <h3 className={`!text-white ${i === 0 ? "text-[30px] md:text-[38px]" : "text-[19px]"}`}>{d.name}</h3>
+                    <p className="text-[12.5px] text-white/85">{d.text}</p>
+                  </div>
                 </Link>
               </Reveal>
             ))}
+            <Reveal className="col-span-2">
+              <Link href="/holidays#domestic" className="group flex size-full flex-col justify-between rounded-[20px] bg-red p-5 text-white transition hover:bg-red-dark">
+                <span className="script text-3xl leading-none text-yellow md:text-4xl">and plenty more…</span>
+                <span className="flex items-end justify-between gap-3">
+                  <span className="max-w-xs text-[14px] text-white/85">Goa, Sikkim, Varanasi, Lakshadweep and more across India.</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-red transition group-hover:translate-x-1"><ArrowRight size={18} aria-hidden /></span>
+                </span>
+              </Link>
+            </Reveal>
           </div>
-        </div>
-      </section>
-      <div className="bg-red text-white">
-        <div className="wrap flex items-center justify-center gap-5 py-5 text-center md:gap-10">
-          <Plane size={26} className="hidden md:block" aria-hidden /><Stamp size={24} className="hidden md:block" aria-hidden />
-          <p><b className="block font-display text-lg font-medium">Clear guidance. Well-planned trips.</b><span className="text-sm">Your next holiday starts with <Link href="/enquiry" className="font-semibold text-yellow underline underline-offset-2">a simple enquiry</Link></span></p>
-          <Ticket size={24} className="hidden md:block" aria-hidden /><MapPin size={26} className="hidden md:block" aria-hidden />
-        </div>
-      </div>
 
-      {/* Global visa */}
-      <section className="bg-paper py-14 lg:py-20">
-        <div className="wrap">
-          <Reveal>
-            <div className="card grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[260px_minmax(0,1fr)]">
-              <div>
-                <span className="grid size-16 place-items-center rounded-full bg-red-tint text-red"><Globe2 size={28} aria-hidden /></span>
-                <h2 className="mt-4 text-[28px] uppercase leading-tight">Global Visa<br />Assistance</h2>
-                <p className="mt-3 text-sm leading-relaxed">Practical support with visa applications for {visas.length} countries and counting.</p>
-                <Link href="/global-visas" className="btn btn-primary mt-5">Learn More <ArrowRight size={16} aria-hidden /></Link>
-              </div>
-              <div className="min-w-0">
-                <Carousel label="visa countries" itemClass="w-[62%] sm:w-[36%] lg:w-[23%]">
-                  {[
-                    ...flagVisas.map((v) => <VisaCard key={v.slug} v={v} />),
-                    <Link key="more" href="/global-visas" className="card lift flex h-full min-h-[172px] flex-col items-center justify-center p-5 text-center font-display font-medium text-ink-soft hover:text-red-dark"><Plus size={24} className="mb-2 text-red" aria-hidden />More Countries</Link>,
-                  ]}
-                </Carousel>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Activities */}
-      <section className="section relative">
-        <FlightPath className="pointer-events-none absolute left-[4%] top-10 hidden w-44 text-red/50 lg:block" />
-        <div className="wrap">
-          <Reveal>
-            <div className="mb-8 flex flex-col items-center gap-4 text-center md:relative">
-              <div>
-                <p className="eyebrow mb-2">Top Rated Experiences</p>
-                <h2 className="h2">Unforgettable Activities</h2>
-                <p className="mt-2 font-medium">Attractions, tours and big days out across the UAE</p>
-              </div>
-              <Link href="/activities" className="btn btn-outline md:absolute md:bottom-1 md:right-0">View All Activities <ArrowRight size={16} aria-hidden /></Link>
-            </div>
-          </Reveal>
-          <Carousel label="activities">
-            {activities.slice(0, 8).map((a) => <ActivityCard key={a.slug} a={a} />)}
-          </Carousel>
-          <SampleNote className="mt-3 justify-center" />
-        </div>
-      </section>
-
-      {/* Cruises */}
-      <section className="on-dark relative overflow-hidden bg-ink py-14 text-white lg:py-20">
-        <div className="absolute inset-0 opacity-70"><Photo src={media.cruiseSunset} alt="" sizes="100vw" /></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/20" />
-        <div className="wrap relative">
-          <Reveal>
-            <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-xl">
-                <p className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-yellow">Cruise Holidays</p>
-                <h2 className="h2 !text-white">Set Sail on Your <span className="text-yellow">Next Voyage</span></h2>
-                <p className="mt-3 text-white/85">One cabin, many ports. Explore short Gulf sailings and longer voyages further afield.</p>
-              </div>
-              <Link href="/cruises" className="btn btn-yellow shrink-0">All Cruises <Ship size={16} aria-hidden /></Link>
-            </div>
-          </Reveal>
-          <div className="grid gap-5 md:grid-cols-3">
-            {cruises.slice(0, 3).map((c, i) => <Reveal key={c.slug} delay={i * 80} className="h-full"><CruiseCard c={c} /></Reveal>)}
+          <div className="mt-10">
+            <p className="eyebrow mb-3">Pick a travel style</p>
+            <ul className="flex flex-wrap gap-2">
+              {tourTypes.map((t) => <li key={t.name}><Link href={t.href} className="block rounded-full border border-[#efe3d4] bg-white px-4 py-2 text-[13.5px] font-medium text-ink-soft transition hover:border-red hover:bg-red hover:text-white">{t.name}</Link></li>)}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Umrah band */}
-      <section className="pb-6 pt-14 lg:pt-20">
-        <div className="wrap">
+      {/* 2. Visa */}
+      <section id="visa" className="on-dark relative overflow-hidden bg-night py-16 text-white lg:py-24">
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#fff_1px,transparent_1.5px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-red/30 blur-3xl" />
+        <div className="wrap relative grid gap-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center">
           <Reveal>
-            <div className="relative grid overflow-hidden rounded-[26px] bg-ink text-white shadow-lift lg:grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)]">
-              <Photo src={media.kaaba2} alt="" sizes="(max-width: 1024px) 100vw, 1240px" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-black/35 lg:bg-gradient-to-l" />
-              <div className="relative min-h-[300px] p-7 md:p-10">
-                <div className="relative flex h-full flex-col justify-end lg:items-end lg:text-right">
-                  <p className="mb-2 flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-yellow"><Moon size={14} aria-hidden />Umrah Services</p>
-                  <h2 className="text-[30px] leading-tight !text-white md:text-[36px]">A Journey of<br />Faith, Carefully<br />Arranged</h2>
-                  <Link href="/umrah" className="btn btn-yellow mt-5">Umrah Packages <ArrowRight size={16} aria-hidden /></Link>
-                </div>
-              </div>
-              <ul className="relative grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  ...umrahOptions.map((o) => ({ t: o.name.replace("Umrah Package ", "Umrah "), d: o.short, h: `/umrah/${o.slug}`, I: o.slug === "by-air" ? Plane : o.slug === "by-bus" ? Route : Stamp })),
-                  { t: "Ziyarah Guidance", d: "Guided visits in Makkah and Madinah.", h: "/umrah", I: Building2 },
-                ].map(({ t, d, h, I }) => (
-                  <li key={t} className="glass-photo rounded-2xl transition hover:bg-red">
-                    <Link href={h} className="group flex h-full flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center">
-                      <span className="grid size-14 place-items-center rounded-2xl border border-white/20 text-yellow transition group-hover:border-white group-hover:text-white"><I size={24} aria-hidden /></span>
-                      <b className="font-display text-[15px] font-medium">{t}</b>
-                      <span className="text-[13px] leading-snug text-white/75 group-hover:text-white">{d}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <p className="eyebrow mb-3 !text-yellow">Visa assistance</p>
+            <h2 className="h2 !text-white">Visas for <span className="text-yellow">{visas.length} countries</span>, minus the guesswork</h2>
+            <p className="mt-4 text-white/75">Tell us where you're going. We send a checklist made for your passport and purpose, then review every page before it's submitted.</p>
+            <ol className="mt-6 space-y-3">
+              {visaProcess.map((s, i) => (
+                <li key={s.title} className="flex gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-yellow font-display text-sm font-bold text-black">{i + 1}</span>
+                  <span><b className="block font-display text-[15px] text-white">{s.title}</b><span className="text-[13px] text-white/65">{s.text}</span></span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/visa" className="btn btn-yellow">Find your visa <ArrowRight size={16} aria-hidden /></Link>
+              <a href={whatsappHref("Hello Sterling, I need help with a visa.")} target="_blank" rel="noreferrer" className="btn border-white/30 text-white hover:bg-white/10"><MessageCircle size={16} aria-hidden />WhatsApp us</a>
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Special tours */}
-      <section className="section">
-        <div className="wrap grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-center">
-          <Reveal>
-            <p className="eyebrow mb-3">Special Tours</p>
-            <h2 className="h2 !leading-tight">Celebrate Together, <span className="accent">Travel Better</span></h2>
-            <p className="mt-4 text-[15px] leading-relaxed">Fixed-departure tours timed around holidays, school breaks and long weekends.</p>
-            <Link href="/special-tours" className="btn btn-primary mt-5">View All Tours <ArrowRight size={16} aria-hidden /></Link>
           </Reveal>
           <div className="min-w-0">
-            <Carousel label="special tours" itemClass="w-[84%] sm:w-[46%] xl:w-[31.5%]">
-              {specialPackages.map((p) => <SpecialCard key={p.slug} p={p} />)}
+            <Carousel label="popular visas" itemClass="w-[60%] sm:w-[36%] lg:w-[calc(33.333%-14px)]">
+              {popularVisas.map((v) => <VisaCard key={v.slug} v={v} />)}
             </Carousel>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      {shownReviews.length > 0 && (
-        <section className="bg-paper py-12">
-          <div className="wrap">
-            <Reveal>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1.2fr_1.2fr]">
-                <div className="glass flex flex-col justify-center rounded-2xl p-5">
-                  <Quote size={28} className="text-yellow" fill="currentColor" aria-hidden />
-                  <h2 className="mt-2 font-display text-lg font-medium uppercase tracking-wide">Travellers Love Us</h2>
-                  <p className="mt-2 text-sm">We'd love to hear about your trip with us.</p>
-                  <Link href="/contact" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-red-dark hover:underline">Share your story <ArrowRight size={14} aria-hidden /></Link>
-                </div>
-                {shownReviews.slice(0, 3).map((t, i) => (
-                  <figure key={i} className="glass rounded-2xl p-5">
-                    <Quote size={18} className="text-yellow" fill="currentColor" aria-hidden />
-                    <figcaption className="mt-1.5"><b className="block font-display text-[15px] font-medium text-ink-soft">{t.name}</b><span className="text-xs">{t.place}</span></figcaption>
-                    <blockquote className="mt-2.5 text-sm leading-relaxed">{t.text}</blockquote>
-                    {t.sample && <p className="chip mt-3 bg-yellow-tint !text-[0.68rem] text-ink-soft">Sample, not a real review</p>}
-                  </figure>
-                ))}
+      {/* 3. Group tours */}
+      <section id="group-tours" className="relative pb-14 lg:pb-20">
+        <div className="relative h-[380px] overflow-hidden md:h-[420px]">
+          <Photo src={media.uttarakhand} alt="" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fffaf4] via-[#fffaf4]/85 to-[#fffaf4]/10" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fffaf4] to-transparent" />
+          <div className="wrap relative pt-14 md:pt-20">
+            <p className="eyebrow mb-2">Sterling group tours</p>
+            <h2 className="h2 max-w-xl">Group tours that feel like <span className="script text-[1.25em] text-red">family trips.</span></h2>
+            <p className="mt-3 max-w-md">Fixed departures with a tour manager, good hotels and an easy pace, with travellers you'll be happy to share a bus with.</p>
+            <Link href="/tours" className="btn btn-primary mt-6">See all departures <ArrowRight size={16} aria-hidden /></Link>
+          </div>
+        </div>
+        <div className="wrap relative -mt-24 md:-mt-28">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {groupPackages.slice(0, 4).map((p, i) => <Reveal key={p.slug} delay={i * 70} className="h-full"><PackageCard p={p} /></Reveal>)}
+          </div>
+          <SampleNote className="mt-4 justify-center" />
+        </div>
+      </section>
+
+      {/* 4. About us */}
+      <section id="about" className="section bg-white">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div className="relative mx-auto h-[420px] max-w-[520px]">
+              <div className="absolute left-0 top-0 h-[300px] w-[62%] overflow-hidden rounded-[26px] shadow-lift"><Photo src={media.kerala} alt="A Kerala houseboat on the backwaters" sizes="320px" /></div>
+              <div className="absolute bottom-0 right-0 h-[280px] w-[58%] overflow-hidden rounded-[26px] border-[6px] border-white shadow-lift"><Photo src={media.passport} alt="A passport ready for travel" sizes="300px" /></div>
+              <div className="absolute bottom-10 left-4 rounded-2xl bg-night px-5 py-4 text-white shadow-lift">
+                <p className="script text-3xl leading-none text-yellow">From Kerala,</p>
+                <p className="text-sm text-white/80">to wherever you're headed</p>
               </div>
-            </Reveal>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="eyebrow mb-2">About Sterling</p>
+            <h2 className="h2">A small team that <span className="text-red">picks up the phone</span></h2>
+            <p className="mt-4 leading-relaxed">Sterling Travel &amp; Tourism plans holidays, visas, flights and hotels for travellers from Kerala and across India. We'd rather send you one well-made plan than ten links, and we stay reachable while you travel.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {([[FileCheck2, "Clear written quotes"], [ShieldCheck, "Honest visa advice"], [Users, "Families and groups welcome"], [Headset, "Support while you travel"]] as const).map(([I, t]) => (
+                <li key={t} className="flex items-center gap-3 rounded-2xl border border-[#f0e6da] bg-[#fffaf4] p-3.5 font-display text-[14.5px] font-semibold text-ink-soft"><I size={20} className="text-red" aria-hidden />{t}</li>
+              ))}
+            </ul>
+            <Link href="/about" className="btn btn-dark mt-7">More about us <ArrowRight size={16} aria-hidden /></Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Testimonials */}
+      {shownReviews.length > 0 && (
+        <section id="testimonials" className="section">
+          <div className="wrap">
+            <Reveal><Heading center eyebrow="Testimonials" title="What our travellers" accent="say" /></Reveal>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {shownReviews.slice(0, 3).map((t, i) => (
+                <Reveal key={i} delay={i * 80} className="h-full">
+                  <figure className={`card flex h-full flex-col p-6 ${i === 1 ? "md:-translate-y-4" : ""}`}>
+                    <Quote size={26} className="text-yellow" fill="currentColor" aria-hidden />
+                    <blockquote className="mt-3 flex-1 leading-relaxed text-ink-soft">{t.text}</blockquote>
+                    <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                      <span className="grid size-10 place-items-center rounded-full bg-red-tint font-display font-bold text-red">{t.name.charAt(0)}</span>
+                      <span><b className="block font-display text-[14.5px] text-ink">{t.name}</b><span className="text-xs">{t.place} · {t.trip}</span></span>
+                    </figcaption>
+                    {t.sample && <p className="chip mt-3 self-start bg-yellow-tint !text-[0.68rem] text-ink-soft">Sample, not a real review</p>}
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       )}
+
+      {/* 6. Get in touch */}
+      <section id="get-in-touch" className="pb-16 lg:pb-24">
+        <div className="wrap">
+          <div className="grid overflow-hidden rounded-[28px] bg-white shadow-lift lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="relative overflow-hidden bg-red p-7 text-white md:p-10">
+              <div aria-hidden className="absolute -bottom-20 -right-20 size-72 rounded-full bg-yellow/30 blur-2xl" />
+              <p className="eyebrow mb-2 !text-white/80">Get in touch</p>
+              <h2 className="h2 !text-white">Tell us the trip. <span className="script text-[1.2em] text-yellow">We'll plan the rest.</span></h2>
+              <p className="mt-4 text-white/85">Share a rough idea and we'll come back with options, usually within one working day.</p>
+              <ul className="relative mt-8 space-y-4">
+                <li><a href={telHref} className="flex items-center gap-3 hover:text-yellow"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><Phone size={18} aria-hidden /></span><span><span className="block text-xs text-white/70">Call</span><b>{site.phone.display}</b></span></a></li>
+                <li><a href={whatsappHref()} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-yellow"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><MessageCircle size={18} aria-hidden /></span><span><span className="block text-xs text-white/70">WhatsApp</span><b>Chat with us</b></span></a></li>
+                <li><a href={mailHref} className="flex items-center gap-3 hover:text-yellow"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><Mail size={18} aria-hidden /></span><span><span className="block text-xs text-white/70">Email</span><b>{site.email}</b></span></a></li>
+                <li className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-white/15"><Clock size={18} aria-hidden /></span><span><span className="block text-xs text-white/70">Hours</span><b>{site.office.hours}</b></span></li>
+              </ul>
+            </div>
+            <div className="p-5 md:p-8">
+              <EnquiryForm title="Send us your plan" showTripFields messagePlaceholder="Where would you like to go, and roughly when?" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ */}
+      <section id="faq" className="pb-20 lg:pb-28">
+        <div className="wrap grid gap-10 lg:grid-cols-[360px_1fr]">
+          <Reveal>
+            <p className="eyebrow mb-2">FAQ</p>
+            <h2 className="h2">Frequently asked <span className="text-red">questions</span></h2>
+            <p className="mt-4">Can't find your answer? <Link href="/contact" className="font-semibold text-red underline underline-offset-2">Ask us directly.</Link></p>
+          </Reveal>
+          <Accordion items={homeFaqs} />
+        </div>
+      </section>
     </>
   );
 }
