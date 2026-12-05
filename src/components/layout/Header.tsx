@@ -25,16 +25,16 @@ function DesktopNav({ path }: { path: string }) {
           const active = isActive(path, item.href);
           return (
             <li key={item.href} className="relative" onMouseEnter={() => item.children && setOpen(item.label)} onMouseLeave={() => setOpen(null)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
-              <div className={`flex h-11 items-center rounded-full transition ${active ? "bg-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]" : "hover:bg-white/10"}`}>
+              <div className={`flex h-11 items-center rounded-full transition ${active ? "bg-red-tint shadow-[inset_0_0_0_1px_rgb(236_15_58/0.18)]" : "hover:bg-white/80"}`}>
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-full items-center font-display text-[12px] font-semibold uppercase tracking-[0.16em] transition ${item.children ? "pl-4 pr-1" : "px-4"} ${active ? "text-white" : "text-white/85 hover:text-white"}`}
+                  className={`flex h-full items-center font-display text-[12px] font-semibold uppercase tracking-[0.16em] transition ${item.children ? "pl-4 pr-1" : "px-4"} ${active ? "text-red" : "text-ink-soft hover:text-red"}`}
                 >
                   {item.label}
                 </Link>
                 {item.children && (
-                  <button type="button" aria-label={`Show ${item.label} links`} aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className="mr-2 grid size-6 cursor-pointer place-items-center rounded-full text-white/70 hover:text-white">
+                  <button type="button" aria-label={`Show ${item.label} links`} aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className="mr-2 grid size-6 cursor-pointer place-items-center rounded-full text-muted hover:text-red">
                     <ChevronDown size={13} className={open === item.label ? "rotate-180 transition" : "transition"} />
                   </button>
                 )}
@@ -44,7 +44,7 @@ function DesktopNav({ path }: { path: string }) {
                   <ul className="pop-in nav-capsule overflow-hidden rounded-2xl p-2">
                     {item.children.map((c) => (
                       <li key={c.href}>
-                        <Link href={c.href} className={`block rounded-xl px-3.5 py-2.5 text-[14px] transition hover:bg-white/15 hover:text-white ${path === c.href ? "font-semibold text-yellow" : "text-white/90"}`}>{c.label}</Link>
+                        <Link href={c.href} className={`block rounded-xl px-3.5 py-2.5 text-[14px] transition hover:bg-white hover:text-red ${path === c.href ? "font-semibold text-red" : "text-ink-soft"}`}>{c.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -54,7 +54,7 @@ function DesktopNav({ path }: { path: string }) {
           );
         })}
       </ul>
-      <Link href={enquiryHref()} className="ml-1 flex h-11 items-center gap-2 rounded-full bg-yellow px-5 font-display text-[12px] font-bold uppercase tracking-[0.14em] text-night shadow-[0_4px_14px_rgb(120_0_20/0.3),inset_0_1px_0_rgb(255_255_255/0.6)] transition hover:bg-white">
+      <Link href={enquiryHref()} className="ml-1 flex h-11 items-center gap-2 rounded-full bg-gradient-to-b from-[#f53458] to-[#d60a30] px-5 font-display text-[12px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_6px_16px_rgb(236_15_58/0.35),inset_0_1px_0_rgb(255_255_255/0.5)] transition hover:from-[#e81e46] hover:to-[#b8082a]">
         Plan my trip <ArrowRight size={14} aria-hidden />
       </Link>
     </nav>
