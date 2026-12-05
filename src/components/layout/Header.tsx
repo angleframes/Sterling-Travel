@@ -14,6 +14,41 @@ function Logo({ width = 150 }: { width?: number }) {
   return <Image src="/brand/sterling-logo.webp" alt={`${site.legalName} logo`} width={2000} height={493} priority style={{ width, height: "auto" }} />;
 }
 
+/* Where the "G" mark sits inside the 2000 x 493 logo artwork. */
+const G = { x: 1680, y: 40, w: 280, h: 265 };
+const FULL_W = 140;
+const MARK_H = 30;
+
+/**
+ * Header logo. On phones and tablets it shows the full logo at the top of the page and,
+ * once you scroll, zooms into the "G" mark so it never sits over the content; it
+ * zooms back out when you return to the top. On dark heroes it uses the light-text version.
+ */
+function HeaderLogo({ compact, light }: { compact: boolean; light: boolean }) {
+  const k = MARK_H / G.h;
+  const imgW = compact ? 2000 * k : FULL_W;
+  const shift = compact ? `translate(${-G.x * k}px, ${-G.y * k}px)` : "translate(0, 0)";
+  const ease = "0.55s cubic-bezier(0.65, 0, 0.35, 1)";
+  return (
+    <span
+      className={`relative block overflow-hidden transition-[width,height,padding,background-color,box-shadow] ${compact ? "glass-pill rounded-full p-[7px]" : "p-0"}`}
+      style={{ width: compact ? G.w * k + 14 : FULL_W, height: compact ? MARK_H + 14 : FULL_W * (493 / 2000), transitionDuration: "0.55s", transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)" }}
+    >
+      <span className="relative block size-full overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${light && !compact ? "/brand/sterling-logo-light.png" : "/brand/sterling-logo.webp"}`}
+          alt={`${site.legalName} logo`}
+          width={2000}
+          height={493}
+          className="absolute left-0 top-0 max-w-none"
+          style={{ width: imgW, height: "auto", transform: shift, transition: `width ${ease}, transform ${ease}` }}
+        />
+      </span>
+    </span>
+  );
+}
+
 /** Centred dark glass capsule: spaced uppercase links, with the white "Plan my trip" pill at the end. */
 function DesktopNav({ path }: { path: string }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -120,13 +155,21 @@ export function Header() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [y, setY] = useState(0);
+  const [small, setSmall] = useState(false);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => { setY(window.scrollY); setScrolled(window.scrollY > 8); };
+    const mq = window.matchMedia("(max-width: 1279px)");
+    const size = () => setSmall(mq.matches);
     on();
+    size();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    mq.addEventListener("change", size);
+    return () => { window.removeEventListener("scroll", on); mq.removeEventListener("change", size); };
   }, []);
+  // Visa country pages open on a dark hero: use the light-text logo until you scroll past it.
+  const darkHero = /^\/visa\/[^/]+\/?$/.test(path) && y < 380;
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="bg-gradient-to-r from-red via-[#f2503a] to-yellow text-white">
@@ -137,7 +180,7 @@ export function Header() {
       </div>
       {/* No full-width bar: logo left, floating capsule centred, contact right. */}
       <div className="mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 xl:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label={`${site.name} home`} className="justify-self-start px-1 py-2"><Logo width={140} /></Link>
+        <Link href="/" aria-label={`${site.name} home`} className="justify-self-start py-2"><HeaderLogo compact={small && y > 40} light={darkHero} /></Link>
         <DesktopNav path={path} />
         <div className="flex items-center gap-2.5 justify-self-end">
             <a href={telHref} className="glass-pill hidden items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[13px] lg:flex">
