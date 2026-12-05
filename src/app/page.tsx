@@ -70,8 +70,8 @@ export default function HomePage() {
                   <h3 className="mt-0.5 text-[21px] !text-white">{d.name}</h3>
                   <p className="mt-1 line-clamp-2 text-[13px] text-white/85">{d.tagline}</p>
                   <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-                    <Link href={enquiryHref(`${d.name} holiday`)} className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-white/70 text-[13px] font-semibold text-white transition hover:bg-white hover:text-ink"><Phone size={13} aria-hidden />Get a callback</Link>
-                    <Link href={`/destinations/${d.slug}`} aria-label={`Read the ${d.name} guide`} className="grid size-10 place-items-center rounded-xl bg-white text-ink transition hover:bg-yellow"><ArrowRight size={16} aria-hidden /></Link>
+                    <Link href={enquiryHref(`${d.name} holiday`)} className="flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-white/50 bg-white/15 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.45)] backdrop-blur-md transition hover:bg-white/90 hover:text-ink"><Phone size={13} aria-hidden />Get a callback</Link>
+                    <Link href={`/destinations/${d.slug}`} aria-label={`Read the ${d.name} guide`} className="glass-pill grid size-10 place-items-center rounded-xl text-ink transition hover:[background:var(--color-yellow)]"><ArrowRight size={16} aria-hidden /></Link>
                   </div>
                 </div>
               </article>

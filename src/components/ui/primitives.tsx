@@ -142,7 +142,7 @@ export function Carousel({ children, label, itemClass = "w-[82%] sm:w-[46%] lg:w
 
 export function ArrowBtn({ onClick, disabled, label, className = "", children }: { onClick: () => void; disabled?: boolean; label: string; className?: string; children: ReactNode }) {
   return (
-    <button onClick={onClick} disabled={disabled} aria-label={label} className={`z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-ink shadow-lift transition hover:bg-red hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-ink ${className}`}>
+    <button onClick={onClick} disabled={disabled} aria-label={label} className={`glass-pill z-10 grid size-11 cursor-pointer place-items-center rounded-full text-ink backdrop-blur-md transition hover:text-red disabled:cursor-default disabled:opacity-40 disabled:hover:text-ink ${className}`}>
       {children}
     </button>
   );

@@ -58,7 +58,7 @@ export function Floating({
 
   if (!open || !mounted) return null;
   return createPortal(
-    <div ref={panel} style={style} className={`pop-in z-[80] flex flex-col overflow-y-auto overscroll-contain rounded-2xl border border-[#efe3d4] bg-white text-ink shadow-[0_22px_60px_rgb(40_20_5/0.18)] ${className}`}>
+    <div ref={panel} style={style} className={`pop-in glass-panel z-[80] flex flex-col overflow-y-auto overscroll-contain rounded-2xl text-ink ${className}`}>
       {children}
     </div>,
     document.body,

@@ -17,7 +17,7 @@ export function PackageCard({ p }: { p: TourPackage }) {
         <p className="mt-1.5 flex items-center gap-1.5 text-[13px]"><Plane size={13} className="text-red" aria-hidden />{p.destination}<span className="text-muted">· {formatDate(p.departure)}</span></p>
         <div className="mt-auto flex items-end justify-between gap-2 border-t border-dashed border-line pt-3.5">
           <p className="text-xs text-muted">Starts at<b className="block font-display text-lg text-ink">{money(p.price)}<span className="text-xs font-normal text-muted"> /person</span></b></p>
-          <span className="flex items-center gap-1.5 rounded-xl border border-red px-3 py-2 text-[13px] font-semibold text-red transition group-hover:bg-red group-hover:text-white"><Phone size={13} aria-hidden />Callback</span>
+          <span className="glass-pill flex items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold text-red transition group-hover:text-white group-hover:[background:linear-gradient(180deg,rgb(245_52_88/0.9),rgb(214_10_48/0.92))]"><Phone size={13} aria-hidden />Callback</span>
         </div>
       </div>
     </Link>
