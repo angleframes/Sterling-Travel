@@ -11,12 +11,12 @@ import { Select } from "@/components/ui/Select";
 
 /** Photo tiles that float either side of the search card. Hidden on small screens. */
 const tiles = [
-  { src: media.kerala2, cls: "left-[2%] top-[14%] h-36 w-28", r: "-6deg" },
-  { src: media.switzerland, cls: "left-[11%] top-[46%] h-28 w-40", r: "4deg" },
-  { src: media.bali, cls: "left-[1%] top-[70%] h-32 w-32", r: "-3deg" },
-  { src: media.japan, cls: "right-[3%] top-[12%] h-32 w-32", r: "5deg" },
-  { src: media.kashmir, cls: "right-[12%] top-[42%] h-36 w-28", r: "-4deg" },
-  { src: media.maldives, cls: "right-[1%] top-[68%] h-28 w-40", r: "3deg" },
+  { src: media.kerala2, cls: "left-[2%] top-[21%] h-36 w-28", r: "-6deg" },
+  { src: media.switzerland, cls: "left-[11%] top-[50%] h-28 w-40", r: "4deg" },
+  { src: media.bali, cls: "left-[1%] top-[74%] h-32 w-32", r: "-3deg" },
+  { src: media.japan, cls: "right-[3%] top-[19%] h-32 w-32", r: "5deg" },
+  { src: media.kashmir, cls: "right-[12%] top-[47%] h-36 w-28", r: "-4deg" },
+  { src: media.maldives, cls: "right-[1%] top-[73%] h-28 w-40", r: "3deg" },
 ];
 
 const popular = [

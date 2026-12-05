@@ -6,6 +6,7 @@ import { popularVisas } from "@/content/visas";
 import { destinationBySlug } from "@/content/destinations";
 import { media } from "@/content/media";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { SweepButton, sweepColors, TwitterIcon } from "@/components/ui/SweepButton";
 import { Flag, Photo } from "@/components/ui/primitives";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
@@ -52,11 +53,6 @@ export function Footer() {
               <li><a href={mailHref} className="flex items-center gap-2.5 hover:text-yellow"><Mail size={15} className="shrink-0 text-yellow" aria-hidden />Email: {site.email}</a></li>
               {site.office.address && <li className="flex items-start gap-2.5"><MapPin size={15} className="mt-0.5 shrink-0 text-yellow" aria-hidden />{site.office.address}</li>}
             </ul>
-            <div className="mt-5 flex gap-2.5">
-              <a href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-[#25d366]"><WhatsAppIcon size={18} /></a>
-              {site.social.facebook && <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-red"><FacebookIcon /></a>}
-              {site.social.instagram && <a href={site.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-red"><InstagramIcon /></a>}
-            </div>
           </div>
           <div>
             <h2 className="mb-4 text-base !text-white">Our Services</h2>
@@ -91,7 +87,17 @@ export function Footer() {
             <NewsletterForm />
           </div>
         </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 py-6 text-center text-xs sm:flex-row">
+        {/* Follow us: Uiverse sweep buttons in each network's colour. Networks without a link in site.ts stay hidden. */}
+        <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/10 pt-8 md:flex-row md:justify-between">
+          <p className="font-display text-base font-bold text-white">Follow &amp; chat with us</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <SweepButton href={whatsappHref()} {...sweepColors.whatsappOnDark} icon={<WhatsAppIcon size={18} />}>WhatsApp</SweepButton>
+            {site.social.instagram && <SweepButton href={site.social.instagram} {...sweepColors.instagram} icon={<InstagramIcon size={18} />}>Instagram</SweepButton>}
+            {site.social.facebook && <SweepButton href={site.social.facebook} {...sweepColors.facebook} icon={<FacebookIcon size={18} />}>Facebook</SweepButton>}
+            {site.social.twitter && <SweepButton href={site.social.twitter} {...sweepColors.twitter} icon={<TwitterIcon />}>Twitter</SweepButton>}
+          </div>
+        </div>
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 py-6 text-center text-xs sm:flex-row">
           <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
           <p className="flex gap-3"><Link href="/terms" className="hover:text-yellow">Terms</Link><span aria-hidden>·</span><Link href="/privacy" className="hover:text-yellow">Privacy</Link><span aria-hidden>·</span><Link href="/legal" className="hover:text-yellow">Legal</Link></p>
         </div>

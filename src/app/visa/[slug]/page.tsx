@@ -8,6 +8,7 @@ import { Accordion, Breadcrumbs, Flag, Photo, Reveal } from "@/components/ui/pri
 import { VisaCard } from "@/components/ui/cards";
 import { CtaBand } from "@/components/detail/blocks";
 import { VisaEnquire } from "@/components/visa/VisaEnquire";
+import { WhatsAppSweep } from "@/components/ui/SweepButton";
 
 export const generateStaticParams = () => visas.map((v) => ({ slug: v.slug }));
 
@@ -45,7 +46,7 @@ export default async function VisaDetailPage({ params }: { params: Promise<{ slu
             <p className="mt-5 max-w-xl text-white/80">{v.summary}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <VisaEnquire about={about} label={v.noVisa ? `Plan my ${v.country} trip` : undefined} />
-              <a href={whatsappHref(`Hello Sterling, I need help with a ${about}.`)} target="_blank" rel="noreferrer" className="btn border-white/30 text-white hover:bg-white/10"><MessageCircle size={16} aria-hidden />WhatsApp</a>
+              <WhatsAppSweep href={whatsappHref(`Hello Sterling, I need help with a ${about}.`)} />
             </div>
           </div>
           <div className="relative mx-auto hidden md:block">

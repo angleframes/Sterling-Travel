@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, Sparkles, X } from "lucide-react";
 import { enquiryHref, nav, site, telHref, whatsappHref } from "@/config/site";
 import { NamedIcon, WhatsAppIcon } from "@/components/ui/icons";
 
@@ -14,36 +14,37 @@ function Logo({ width = 150 }: { width?: number }) {
   return <Image src="/brand/sterling-logo.webp" alt={`${site.legalName} logo`} width={2000} height={493} priority style={{ width, height: "auto" }} />;
 }
 
+/** Centred dark glass capsule: spaced uppercase links, with the white "Plan my trip" pill at the end. */
 function DesktopNav({ path }: { path: string }) {
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => setOpen(null), [path]);
   return (
-    <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
-      <ul className="flex items-center gap-1">
+    <nav aria-label="Main" className="nav-capsule hidden items-center gap-0.5 rounded-full p-1.5 xl:flex">
+      <ul className="flex items-center">
         {nav.map((item) => {
           const active = isActive(path, item.href);
           return (
             <li key={item.href} className="relative" onMouseEnter={() => item.children && setOpen(item.label)} onMouseLeave={() => setOpen(null)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
-              <div className="flex items-center">
+              <div className={`flex h-11 items-center rounded-full transition ${active ? "bg-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]" : "hover:bg-white/10"}`}>
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-10 items-center rounded-full px-3.5 font-display text-[14.5px] font-semibold transition ${active ? "glass-pill text-red" : "text-ink-soft hover:bg-white/60 hover:text-red"}`}
+                  className={`flex h-full items-center font-display text-[12px] font-semibold uppercase tracking-[0.16em] transition ${item.children ? "pl-4 pr-1" : "px-4"} ${active ? "text-white" : "text-white/85 hover:text-white"}`}
                 >
                   {item.label}
                 </Link>
                 {item.children && (
-                  <button type="button" aria-label={`Show ${item.label} links`} aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className="-ml-2 grid size-6 cursor-pointer place-items-center rounded-full text-muted hover:text-red">
-                    <ChevronDown size={14} className={open === item.label ? "rotate-180 transition" : "transition"} />
+                  <button type="button" aria-label={`Show ${item.label} links`} aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className="mr-2 grid size-6 cursor-pointer place-items-center rounded-full text-white/70 hover:text-white">
+                    <ChevronDown size={13} className={open === item.label ? "rotate-180 transition" : "transition"} />
                   </button>
                 )}
               </div>
               {item.children && open === item.label && (
-                <div className="absolute left-0 top-full z-20 w-64 pt-3">
-                  <ul className="pop-in glass-panel overflow-hidden rounded-2xl p-2">
+                <div className="absolute left-1/2 top-full z-20 w-64 -translate-x-1/2 pt-3">
+                  <ul className="pop-in nav-capsule overflow-hidden rounded-2xl p-2">
                     {item.children.map((c) => (
                       <li key={c.href}>
-                        <Link href={c.href} className={`block rounded-xl px-3.5 py-2.5 text-[14px] transition hover:bg-white/80 hover:text-red ${path === c.href ? "font-semibold text-red" : "text-ink-soft"}`}>{c.label}</Link>
+                        <Link href={c.href} className={`block rounded-xl px-3.5 py-2.5 text-[14px] transition hover:bg-white/15 hover:text-white ${path === c.href ? "font-semibold text-yellow" : "text-white/90"}`}>{c.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -53,6 +54,9 @@ function DesktopNav({ path }: { path: string }) {
           );
         })}
       </ul>
+      <Link href={enquiryHref()} className="ml-1 flex h-11 items-center gap-2 rounded-full bg-yellow px-5 font-display text-[12px] font-bold uppercase tracking-[0.14em] text-night shadow-[0_4px_14px_rgb(120_0_20/0.3),inset_0_1px_0_rgb(255_255_255/0.6)] transition hover:bg-white">
+        Plan my trip <ArrowRight size={14} aria-hidden />
+      </Link>
     </nav>
   );
 }
@@ -131,19 +135,18 @@ export function Header() {
           <span>Planning for Onam, Christmas or the summer break? <Link href="/special-tours" className="font-semibold underline underline-offset-2">See seasonal offers</Link></span>
         </p>
       </div>
-      <div className={`glass-nav transition-shadow ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="wrap flex h-[72px] items-center gap-4">
-          <Link href="/" aria-label={`${site.name} home`} className="shrink-0"><Logo width={146} /></Link>
-          <DesktopNav path={path} />
-          <div className="ml-auto flex items-center gap-2.5">
-            <a href={telHref} className="hidden items-center gap-2 rounded-xl px-2 text-[13px] lg:flex">
-              <span className="glass-pill grid size-9 place-items-center rounded-full text-red"><Phone size={16} /></span>
+      {/* No full-width bar: logo left, floating capsule centred, contact right. */}
+      <div className="mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 xl:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" aria-label={`${site.name} home`} className="glass-pill justify-self-start rounded-2xl px-3 py-2"><Logo width={140} /></Link>
+        <DesktopNav path={path} />
+        <div className="flex items-center gap-2.5 justify-self-end">
+            <a href={telHref} className="glass-pill hidden items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[13px] lg:flex">
+              <span className="grid size-9 place-items-center rounded-full bg-red text-white"><Phone size={15} /></span>
               <span className="leading-tight"><span className="block text-[11px] text-muted">Talk to an expert</span><b className="font-display text-ink">{site.phone.display}</b></span>
             </a>
-            <Link href={enquiryHref()} className="btn btn-primary hidden !min-h-[42px] !px-4 !text-[14px] sm:inline-flex">Plan My Trip</Link>
+            <Link href={enquiryHref()} className="btn btn-primary hidden !min-h-[42px] !px-4 !text-[14px] sm:inline-flex xl:!hidden">Plan My Trip</Link>
             <a href={telHref} aria-label="Call us" className="glass-pill grid size-11 place-items-center rounded-full text-red lg:hidden"><Phone size={18} /></a>
             <button onClick={() => setMenu(true)} aria-label="Open navigation menu" aria-expanded={menu} className="glass-pill grid size-11 cursor-pointer place-items-center rounded-full text-ink xl:hidden"><Menu size={22} /></button>
-          </div>
         </div>
       </div>
       {menu && <MobileMenu path={path} onClose={() => setMenu(false)} />}

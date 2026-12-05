@@ -8,6 +8,7 @@ import { media } from "@/content/media";
 import { groupPackages } from "@/content/packages";
 import { popularVisas, visaProcess, visas } from "@/content/visas";
 import { HomeHero } from "@/components/home/HomeHero";
+import { WhatsAppSweep } from "@/components/ui/SweepButton";
 import { PackageCard, VisaCard } from "@/components/ui/cards";
 import { Accordion, Carousel, Photo, Reveal, SampleNote } from "@/components/ui/primitives";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -136,7 +137,7 @@ export default function HomePage() {
             </ol>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/visa" className="btn btn-yellow">Find your visa <ArrowRight size={16} aria-hidden /></Link>
-              <a href={whatsappHref("Hello Sterling, I need help with a visa.")} target="_blank" rel="noreferrer" className="btn border-white/30 text-white hover:bg-white/10"><MessageCircle size={16} aria-hidden />WhatsApp us</a>
+              <WhatsAppSweep href={whatsappHref("Hello Sterling, I need help with a visa.")}>WhatsApp us</WhatsAppSweep>
             </div>
           </Reveal>
           <div className="min-w-0">

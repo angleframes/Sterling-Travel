@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhatsAppSweep } from "@/components/ui/SweepButton";
 import { ArrowRight, Check, Mail, Phone, ShieldCheck, X } from "lucide-react";
 import { enquiryHref, site, telHref, whatsappHref } from "@/config/site";
 import type { Faq, ItineraryDay } from "@/content/types";
@@ -26,7 +27,7 @@ export function PriceCard({ about, price, unit = "per person", note, label = "St
         <Link href={enquiryHref(about)} className="btn btn-primary mt-4 w-full"><Mail size={16} aria-hidden />Enquire Now</Link>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">
           <a href={telHref} className="btn btn-outline !min-h-11 !px-2 !text-sm"><Phone size={15} aria-hidden />Call</a>
-          <a href={whatsappHref(msg)} target="_blank" rel="noreferrer" className="btn !min-h-11 border-[#25d366] !px-2 !text-sm text-ink hover:bg-[#25d366]"><WhatsAppIcon size={16} />WhatsApp</a>
+          <WhatsAppSweep href={whatsappHref(msg)} onDark={false} className="justify-center !text-[15px]" />
         </div>
         <p className="mt-3 flex items-start gap-1.5 text-xs"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-red" aria-hidden />Nothing is booked until you approve a written quote.</p>
       </div>
@@ -106,7 +107,7 @@ export function CtaBand({ title, accent, text, about }: { title: string; accent?
             </div>
             <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
               <Link href={enquiryHref(about)} className="btn btn-primary">Send an Enquiry <ArrowRight size={16} aria-hidden /></Link>
-              <a href={whatsappHref(about ? `Hello ${site.name}, I'm interested in: ${about}.` : undefined)} target="_blank" rel="noreferrer" className="btn btn-white"><WhatsAppIcon size={18} className="text-[#128c4b]" />WhatsApp</a>
+              <WhatsAppSweep href={whatsappHref(about ? `Hello ${site.name}, I'm interested in: ${about}.` : undefined)} className="justify-center" />
             </div>
           </div>
         </Reveal>

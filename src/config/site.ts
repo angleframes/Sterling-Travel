@@ -30,6 +30,7 @@ export const site = {
   social: {
     facebook: null as string | null,
     instagram: null as string | null,
+    twitter: null as string | null, // your X (Twitter) profile link
   },
 
   /**
