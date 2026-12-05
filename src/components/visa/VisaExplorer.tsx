@@ -24,7 +24,7 @@ export function VisaExplorer({ items, regions }: { items: Visa[]; regions: VisaR
   return (
     <div>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <label className="flex min-h-12 items-center gap-3 rounded-2xl border border-[#efe3d4] bg-white px-4 lg:w-80">
+        <label className="flex min-h-12 items-center gap-3 rounded-2xl border border-[#efe3d4] bg-white px-4 transition focus-within:border-red focus-within:ring-4 focus-within:ring-red/10 lg:w-80">
           <Search size={17} className="shrink-0 text-red" aria-hidden />
           <span className="sr-only">Search country</span>
           <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(STEP); }} placeholder="Search country" className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-muted" />

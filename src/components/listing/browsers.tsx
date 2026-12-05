@@ -6,6 +6,7 @@ import { Search, SearchX } from "lucide-react";
 import type { Destination, TourPackage } from "@/content/types";
 import { FilterTabs, Reveal, SampleNote } from "@/components/ui/primitives";
 import { DestinationCard, PackageCard } from "@/components/ui/cards";
+import { Select } from "@/components/ui/Select";
 
 const norm = (s: string) => s.toLowerCase().trim();
 const uniq = <T,>(a: T[]) => [...new Set(a)];
@@ -94,12 +95,12 @@ export function ToursBrowser({ items }: { items: TourPackage[] }) {
         <SearchBox value={q} onChange={setQ} placeholder="Search tour packages..." label="Search tour packages" />
         <FilterTabs options={durations} value={len as (typeof durations)[number]} onChange={setLen} label="Filter by length" />
         <div className="flex w-full flex-col justify-center gap-3 sm:flex-row">
-          <label className="field sm:w-64"><span className="text-xs font-medium text-ink-soft">Destination</span>
-            <select className="input cursor-pointer" value={dest} onChange={(e) => setDest(e.target.value)}>{destinationsList.map((d) => <option key={d}>{d}</option>)}</select>
-          </label>
-          <label className="field sm:w-64"><span className="text-xs font-medium text-ink-soft">Sort by</span>
-            <select className="input cursor-pointer" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>{sorts.map((s) => <option key={s}>{s}</option>)}</select>
-          </label>
+          <div className="field sm:w-64"><label htmlFor="tour-dest" className="text-xs font-medium text-ink-soft">Destination</label>
+            <Select id="tour-dest" value={dest} onChange={setDest} options={destinationsList.map((d) => ({ value: d, label: d }))} />
+          </div>
+          <div className="field sm:w-64"><label htmlFor="tour-sort" className="text-xs font-medium text-ink-soft">Sort by</label>
+            <Select id="tour-sort" value={sort} onChange={(v) => setSort(v as typeof sort)} options={sorts.map((s) => ({ value: s, label: s }))} />
+          </div>
         </div>
       </Toolbar>
       <Count n={shown.length} one="package" many="packages" />

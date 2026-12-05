@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { mailHref, site, telHref, whatsappHref } from "@/config/site";
 import { popularVisas } from "@/content/visas";
+import { destinationBySlug } from "@/content/destinations";
+import { media } from "@/content/media";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { Flag } from "@/components/ui/primitives";
+import { Flag, Photo } from "@/components/ui/primitives";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 const ourServices = [
@@ -25,13 +27,22 @@ const company = [
   ["Terms & Condition", "/terms"],
 ] as const;
 
+/** Footer "Popular Tours": destination guides, with Kerala for visitors. */
+const popularTours = [
+  ...["switzerland", "thailand", "bali", "turkey", "georgia", "maldives", "japan"]
+    .map(destinationBySlug)
+    .filter((d) => d !== undefined)
+    .map((d) => ({ name: d.name, href: `/destinations/${d.slug}`, image: d.image })),
+  { name: "Kerala", href: "/holidays#domestic", image: media.kerala },
+];
+
 export function Footer() {
   return (
     <footer className="relative mt-10 bg-night text-white/75">
       {/* A curved top edge, so the footer reads as a separate band */}
       <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="absolute -top-[39px] left-0 h-10 w-full text-night" aria-hidden><path d="M0 40C360 0 1080 0 1440 40Z" fill="currentColor" /></svg>
       <div className="wrap pt-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.8fr_1.2fr_1.2fr]">
           <div>
             <span className="inline-block rounded-2xl bg-white px-4 py-3"><Image src="/brand/sterling-logo.webp" alt={`${site.legalName} logo`} width={2000} height={493} className="h-auto w-[170px]" /></span>
             <h2 className="mt-5 text-lg !text-white">Contact our Travel Agent</h2>
@@ -60,12 +71,22 @@ export function Footer() {
             </ul>
           </div>
           <div>
+            <h2 className="mb-4 text-base !text-white">Popular Tours</h2>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
+              {popularTours.map((t) => (
+                <li key={t.name}><Link href={t.href} className="flex items-center gap-2 hover:text-yellow"><span className="relative size-5 shrink-0 overflow-hidden rounded-full"><Photo src={t.image} alt="" sizes="20px" /></span>{t.name}</Link></li>
+              ))}
+            </ul>
+            <Link href="/tours" className="mt-4 inline-block text-[13px] font-semibold text-yellow hover:underline">All tour packages →</Link>
+          </div>
+          <div>
             <h2 className="mb-4 text-base !text-white">Popular Visas</h2>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
               {popularVisas.slice(0, 8).map((v) => (
-                <li key={v.slug}><Link href={`/visa/${v.slug}`} className="flex items-center gap-2 hover:text-yellow"><Flag code={v.flag} name="" className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover" />{v.country}</Link></li>
+                <li key={v.slug}><Link href={`/visa/${v.slug}`} className="flex items-center gap-2 hover:text-yellow"><Flag code={v.flag} name="" className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover" />{v.country.replace(" Area", "")}</Link></li>
               ))}
             </ul>
+            <Link href="/visa" className="mt-4 inline-block text-[13px] font-semibold text-yellow hover:underline">All 102 visa countries →</Link>
             <h2 className="mb-3 mt-7 text-base !text-white">Travel ideas by email</h2>
             <NewsletterForm />
           </div>

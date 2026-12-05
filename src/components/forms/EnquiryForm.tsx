@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { mailHref, site, whatsappHref } from "@/config/site";
 import { enquiryEndpoint, postForm } from "@/lib/forms";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { DatePicker } from "@/components/ui/DatePicker";
 
 type Values = { name: string; email: string; phone: string; subject: string; travelDate: string; travellers: string; message: string; website: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -79,7 +80,7 @@ export function EnquiryForm({
         <Field id="subject" label="What is this about?" cls={labelCls}><input id="subject" name="subject" className="input" value={v.subject} onChange={set("subject")} placeholder="Holiday, visa, flights, hotel..." /></Field>
         {showTripFields && (
           <>
-            <Field id="travelDate" label="Preferred travel date" cls={labelCls}><input id="travelDate" name="travelDate" type="date" className="input" value={v.travelDate} onChange={set("travelDate")} /></Field>
+            <Field id="travelDate" label="Preferred travel date" cls={labelCls}><DatePicker id="travelDate" name="travelDate" placeholder="Pick a date" value={v.travelDate} onChange={(d) => setV((p) => ({ ...p, travelDate: d }))} /></Field>
             <Field id="travellers" label="Number of travellers" cls={labelCls}><input id="travellers" name="travellers" inputMode="numeric" className="input" value={v.travellers} onChange={set("travellers")} placeholder="2 adults, 1 child" /></Field>
           </>
         )}

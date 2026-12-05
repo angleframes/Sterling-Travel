@@ -6,7 +6,8 @@ import { useState } from "react";
 import { MapPin, Palmtree, Search, Stamp } from "lucide-react";
 import { media } from "@/content/media";
 import { visas } from "@/content/visas";
-import { Photo } from "@/components/ui/primitives";
+import { Flag, Photo } from "@/components/ui/primitives";
+import { Select } from "@/components/ui/Select";
 
 /** Photo tiles that float either side of the search card. Hidden on small screens. */
 const tiles = [
@@ -22,6 +23,10 @@ const popular = [
   "Thailand with family", "Kashmir in winter", "Dubai visa", "Bali honeymoon", "Schengen visa", "Europe group tour",
   "Singapore with kids", "Ladakh road trip", "Maldives honeymoon", "Vietnam for a week", "Umrah", "Sri Lanka in 5 days",
 ];
+
+const countryOptions = [...visas]
+  .sort((a, b) => a.country.localeCompare(b.country))
+  .map((v) => ({ value: v.slug, label: v.country, icon: <Flag code={v.flag} name="" className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-sm" /> }));
 
 export function HomeHero() {
   const router = useRouter();
@@ -63,20 +68,25 @@ export function HomeHero() {
           </div>
           <div className="mt-1 flex flex-col gap-2 sm:flex-row">
             {tab === "holidays" ? (
-              <label className="flex flex-1 items-center gap-3 rounded-2xl bg-cream/60 px-4">
+              <label className="flex flex-1 items-center gap-3 rounded-2xl border border-transparent bg-cream/60 px-4 transition focus-within:border-red focus-within:bg-white focus-within:ring-4 focus-within:ring-red/10">
                 <Search size={18} className="shrink-0 text-red" aria-hidden />
                 <span className="sr-only">Where do you want to go?</span>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where do you want to go?" className="min-h-14 w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-muted" />
               </label>
             ) : (
-              <label className="flex flex-1 items-center gap-3 rounded-2xl bg-cream/60 px-4">
-                <Stamp size={18} className="shrink-0 text-red" aria-hidden />
-                <span className="sr-only">Which country's visa do you need?</span>
-                <select value={country} onChange={(e) => setCountry(e.target.value)} className="min-h-14 w-full cursor-pointer bg-transparent text-[15px] text-ink outline-none">
-                  <option value="">Select a country</option>
-                  {[...visas].sort((a, b) => a.country.localeCompare(b.country)).map((v) => <option key={v.slug} value={v.slug}>{v.country}</option>)}
-                </select>
-              </label>
+              <Select
+                variant="box"
+                className="flex-1"
+                label="Which country's visa do you need?"
+                caption="Visa for"
+                placeholder="Select a country"
+                icon={<Stamp size={18} aria-hidden />}
+                searchable
+                searchPlaceholder="Search 102 countries"
+                value={country}
+                onChange={setCountry}
+                options={countryOptions}
+              />
             )}
             <button type="submit" className="btn btn-primary !min-h-14 !rounded-2xl !px-7">{tab === "visa" ? "Check Visa" : "Search"}</button>
           </div>

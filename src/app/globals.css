@@ -49,10 +49,13 @@ h1, h2, h3, h4 {
   line-height: 1.15;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-yellow);
-  outline-offset: 2px;
-  border-radius: 6px;
+/* In the base layer, so a utility such as outline-none can switch it off for inputs
+   that sit inside a styled box; that box shows focus with focus-within instead. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-yellow);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
@@ -243,6 +246,9 @@ h1, h2, h3, h4 {
 }
 .hint-in { animation: hint-in 0.35s ease; display: inline-block; }
 
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in 0.16s ease-out; }
+
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
@@ -265,7 +271,7 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .floaty, .hint-in, .marquee, .drift { animation: none; }
+  .floaty, .hint-in, .marquee, .drift, .pop-in { animation: none; }
   .lift:hover, .btn:hover { transform: none; }
   .zoom:hover img { transform: none; }
 }

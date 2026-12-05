@@ -10,7 +10,7 @@ export function VisaEnquire({ about, label = "Start my application" }: { about: 
   const [subject, setSubject] = useState(about);
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("month");
-    if (m && /^[A-Za-z]{3,9}$/.test(m)) setSubject(`${about}, travelling in ${m}`);
+    if (m && /^[A-Za-z]{3,9}( \d{4})?$/.test(m)) setSubject(`${about}, travelling in ${m}`);
   }, [about]);
   return <Link href={enquiryHref(subject)} className="btn btn-yellow">{label} <ArrowRight size={16} aria-hidden /></Link>;
 }
