@@ -137,7 +137,7 @@ export function Header() {
       </div>
       {/* No full-width bar: logo left, floating capsule centred, contact right. */}
       <div className="mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 md:px-6 xl:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label={`${site.name} home`} className="glass-pill justify-self-start rounded-2xl px-3 py-2"><Logo width={140} /></Link>
+        <Link href="/" aria-label={`${site.name} home`} className="justify-self-start px-1 py-2"><Logo width={140} /></Link>
         <DesktopNav path={path} />
         <div className="flex items-center gap-2.5 justify-self-end">
             <a href={telHref} className="glass-pill hidden items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[13px] lg:flex">
