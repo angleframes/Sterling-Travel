@@ -15,9 +15,9 @@ function Logo({ width = 150 }: { width?: number }) {
 }
 
 /* Where the "G" mark sits inside the 2000 x 493 logo artwork. */
-const G = { x: 1680, y: 40, w: 280, h: 265 };
+const G = { x: 1640, y: 20, w: 340, h: 300 };
 const FULL_W = 140;
-const MARK_H = 30;
+const MARK_H = 36;
 
 /**
  * Header logo. On phones and tablets it shows the full logo at the top of the page and,
@@ -31,8 +31,8 @@ function HeaderLogo({ compact, light }: { compact: boolean; light: boolean }) {
   const ease = "0.55s cubic-bezier(0.65, 0, 0.35, 1)";
   return (
     <span
-      className={`relative block overflow-hidden transition-[width,height,padding,background-color,box-shadow] ${compact ? "glass-pill rounded-full p-[7px]" : "p-0"}`}
-      style={{ width: compact ? G.w * k + 14 : FULL_W, height: compact ? MARK_H + 14 : FULL_W * (493 / 2000), transitionDuration: "0.55s", transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)" }}
+      className={`relative block overflow-hidden transition-[width,height,padding,background-color,box-shadow] p-0`}
+      style={{ width: compact ? G.w * k : FULL_W, height: compact ? MARK_H : FULL_W * (493 / 2000), transitionDuration: "0.55s", transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)" }}
     >
       <span className="relative block size-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
